@@ -1,0 +1,103 @@
+{
+  "_help": "Everything search engines learn about the business lives here. build.mjs reads it. Empty values are simply left out.",
+  "siteUrl": "https://atmujtababaig.github.io/gloves-galore",
+  "customDomain": "glovesgalore.net",
+  "indexNowKey": "936fd0c4886a927893ed3ef128a33a27",
+  "business": {
+    "name": "Gloves Galore",
+    "description": "Private-label glove manufacturer for MTB, BMX, motocross, gym and ski brands: design, sampling, bulk production, quality control and branded packaging.",
+    "email": "connect@glovesgalore.net",
+    "phone": "+92 314 1632509",
+    "street": "Murray College Road, Mohalla College Road",
+    "postalCode": "51310",
+    "mapUrl": "https://www.google.com/maps?cid=15747348360269728822",
+    "city": "Sialkot",
+    "country": "PK",
+    "socials": [
+      "https://www.instagram.com/glovesgalore_/"
+    ],
+    "region": "Punjab",
+    "alternateName": [
+      "GlovesGalore",
+      "Gloves Galore Sialkot"
+    ]
+  },
+  "pages": [
+    {
+      "file": "index.html",
+      "path": "/",
+      "priority": "1.0"
+    },
+    {
+      "file": "connect.html",
+      "path": "/connect.html",
+      "priority": "0.8"
+    },
+    {
+      "file": "mtb-gloves.html",
+      "path": "/mtb-gloves.html",
+      "priority": "0.7"
+    },
+    {
+      "file": "bmx-gloves.html",
+      "path": "/bmx-gloves.html",
+      "priority": "0.7"
+    },
+    {
+      "file": "mx-gloves.html",
+      "path": "/mx-gloves.html",
+      "priority": "0.7"
+    },
+    {
+      "file": "gym-gloves.html",
+      "path": "/gym-gloves.html",
+      "priority": "0.7"
+    },
+    {
+      "file": "ski-gloves.html",
+      "path": "/ski-gloves.html",
+      "priority": "0.7"
+    },
+    {
+      "file": "about.html",
+      "path": "/about.html",
+      "priority": "0.6"
+    },
+    {
+      "file": "shipping.html",
+      "path": "/shipping.html",
+      "priority": "0.4"
+    },
+    {
+      "file": "terms.html",
+      "path": "/terms.html",
+      "priority": "0.4"
+    },
+    {
+      "file": "privacy.html",
+      "path": "/privacy.html",
+      "priority": "0.4"
+    }
+  ],
+  "images": {
+    "_help": "Largest width (px) each image is resized to. Anything not listed uses defaultMaxWidth. keepOriginal = copied untouched.",
+    "defaultMaxWidth": 1600,
+    "quality": 80,
+    "maxWidth": {
+      "assets/mtb.jpg": 1100,
+      "assets/bmx.jpg": 1100,
+      "assets/mx.jpg": 1100,
+      "assets/gym-gloves.png": 1100,
+      "assets/skiing-gloves.png": 1100,
+      "assets/Gloves Galore-3d-Diagram.webp": 1000,
+      "assets/gallery/": 1200,
+      "assets/gallery/bmx-bowl.webp": 1600,
+      "assets/gloves/": 900
+    },
+    "keepOriginal": [
+      "assets/logo.png",
+      "assets/logo-email.png",
+      "assets/og-image.jpg"
+    ]
+  }
+}
