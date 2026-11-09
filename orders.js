@@ -58,6 +58,7 @@ window.GG_ORDERS = {
         customer: {
             name: "[removed]",
             email: "[removed]",
+            phone: "[removed]",
             ship_to: "[removed]",
         },
     },
