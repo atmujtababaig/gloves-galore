@@ -5,7 +5,7 @@
   "indexNowKey": "936fd0c4886a927893ed3ef128a33a27",
   "business": {
     "name": "Gloves Galore",
-    "description": "Private-label glove manufacturer for MTB, BMX, motocross, gym and ski brands: design, sampling, bulk production, quality control and branded packaging.",
+    "description": "Custom glove maker for teams, clubs, shops and brands: MTB, BMX, motocross, gym and ski gloves plus matching cycling kits, with design, free samples, production and branded packaging.",
     "email": "connect@glovesgalore.net",
     "phone": "+92 314 1632509",
     "street": "Murray College Road, Mohalla College Road",
@@ -14,7 +14,8 @@
     "city": "Sialkot",
     "country": "PK",
     "socials": [
-      "https://www.instagram.com/glovesgalore_/"
+      "https://www.instagram.com/glovesgalore_/",
+      "https://www.pinterest.com/glovesgalore/"
     ],
     "region": "Punjab",
     "alternateName": [
@@ -57,6 +58,21 @@
       "file": "ski-gloves.html",
       "path": "/ski-gloves.html",
       "priority": "0.7"
+    },
+    {
+      "file": "cycling-kits.html",
+      "path": "/cycling-kits.html",
+      "priority": "0.7"
+    },
+    {
+      "file": "team-gloves.html",
+      "path": "/team-gloves.html",
+      "priority": "0.8"
+    },
+    {
+      "file": "size-guide.html",
+      "path": "/size-guide.html",
+      "priority": "0.6"
     },
     {
       "file": "about.html",

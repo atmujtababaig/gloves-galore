@@ -30,7 +30,10 @@ export function productPage({product, others, nav, footer, headAssets, preloader
   const cat = CATEGORIES[product.category]
   const fullName = cat ? name + ' ' + cat.word : name // "Glacier Ski", "Stealth Arrow"
   const named = cat ? name + ' ' + cat.inText : name // "Glacier ski", used before "gloves" in running text
-  const title = fullName + ' Gloves | Custom Made by Gloves Galore'
+  // what buyers search for: the glove type + "custom" + teams/logo, not just the design name
+  const title = cat
+    ? `${name}: Custom ${cat.word} Gloves with Your Logo | Gloves Galore`
+    : `${name}: Custom Riding Gloves for Teams | Gloves Galore`
   const first = (Array.isArray(copy) && copy[0]) || ''
   // the Google snippet: a hand-written line from product-copy.json _meta, else the generic one
   const description = meta || ('Custom ' + named + ' gloves, made to order in your colours with your branding in Sialkot, Pakistan. Small orders welcome and a free first sample.')
@@ -82,7 +85,7 @@ export function productPage({product, others, nav, footer, headAssets, preloader
       {'@type': 'ListItem', position: 1, name: 'Home', item: siteUrl + '/'},
       cat
         ? {'@type': 'ListItem', position: 2, name: cat.label, item: siteUrl + cat.page}
-        : {'@type': 'ListItem', position: 2, name: 'Gloves', item: siteUrl + '/#work'},
+        : {'@type': 'ListItem', position: 2, name: 'Team gloves', item: siteUrl + '/team-gloves/'},
       {'@type': 'ListItem', position: 3, name: name + (cat ? ' ' + cat.label.toLowerCase() : ' gloves'), item: siteUrl + '/gloves/' + slug + '/'},
     ],
   })
@@ -114,7 +117,7 @@ export function productPage({product, others, nav, footer, headAssets, preloader
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-${headAssets}    <script>document.documentElement.classList.add('preloader-active');</script>
+${headAssets}
 </head>
 
 <body>
@@ -126,7 +129,7 @@ ${nav}
                 <div class="product-gallery">${gallery}
                 </div>
                 <div class="product-intro">
-                    <p class="product-breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> ${cat ? `<a href="${cat.page}">${esc(cat.label)}</a>` : '<a href="/#work">Gloves</a>'}</p>
+                    <p class="product-breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> ${cat ? `<a href="${cat.page}">${esc(cat.label)}</a>` : '<a href="/team-gloves/">Team gloves</a>'}</p>
                     <h1 class="glove-title">${esc(name)}</h1>
                     <p class="product-tag">${cat ? 'Our own ' + esc(cat.inText) + ' glove' : 'Our own build'}${product.year ? ' · ' + esc(product.year) : ''}</p>
 ${paragraphs}
@@ -147,6 +150,16 @@ ${paragraphs}
         </section>
 
         <section class="cat-section cat-section--alt">
+            <div class="cat-shell cat-shell--narrow">
+                <h2 class="cat-h2">ORDERING FOR <span class="outline-text">A TEAM?</span></h2>
+                <div class="cat-lead">
+                    <p>Every rider can have their own size in the same design, from Youth XS to Adult XL. Riders measure their hands with our <a href="/size-guide/">size guide</a> and you send us one list. Free samples come first, so the fit is checked before we make the order.</p>
+                    <p>We also make jerseys, shorts and bibs to go with the gloves. How a team order works, step by step, is on our <a href="/team-gloves/">team gloves</a> page.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cat-section">
             <div class="cat-shell">
                 <h2 class="cat-h2">MORE FROM OUR <span class="outline-text">RANGE</span></h2>
                 <div class="product-more">${more}
@@ -157,6 +170,9 @@ ${paragraphs}
                     <a class="cat-link" href="/mx-gloves/">MX gloves</a>
                     <a class="cat-link" href="/gym-gloves/">Gym gloves</a>
                     <a class="cat-link" href="/ski-gloves/">Ski gloves</a>
+                    <a class="cat-link" href="/cycling-kits/">Cycling kits</a>
+                    <a class="cat-link" href="/team-gloves/">Team gloves</a>
+                    <a class="cat-link" href="/size-guide/">Size guide</a>
                 </div>
                 <div class="cat-cta">
                     <div>

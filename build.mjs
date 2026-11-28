@@ -246,6 +246,8 @@ const org = {
     : undefined,
   hasMap: b.mapUrl || undefined,
   sameAs: b.socials?.length ? b.socials : undefined,
+  areaServed: ['US', 'Worldwide'],
+  knowsAbout: ['Custom MTB team gloves', 'Custom cycling gloves', 'Custom BMX gloves', 'Custom motocross gloves', 'Custom gym gloves', 'Custom ski gloves', 'Custom cycling jerseys and shorts'],
 }
 // WebSite = the name Google shows above the link in search results
 const website = {
