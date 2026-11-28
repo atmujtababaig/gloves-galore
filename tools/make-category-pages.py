@@ -56,7 +56,7 @@ CATS = [
         ],
         process_h2="FROM IDEA TO <span class=\"outline-text\">BOXED STOCK</span>",
         faq=[
-            ("Do you make gloves for NICA and school teams?", "Yes. Most of our team orders this year came from school mountain bike teams, many of them in NICA leagues. One order can have youth and adult sizes, and the riders try free samples first. We are not connected to NICA, we just make the gloves."),
+            ("Do you make gloves for NICA and school teams?", "Yes. Most of our team orders this year came from school mountain bike teams, many of them in NICA leagues. One order can have youth and adult sizes, and the riders try free samples first. Teams also get a special team discount, which goes straight into the quote. We are not connected to NICA, we just make the gloves."),
             ("Can you copy a glove we already sell?", "Yes. Send us a pair and we will take it apart, match the pattern and materials, and show you a sample before anything else happens. We can also fix whatever you did not like about it."),
             ("Do you print our logo and make the packaging?", "Yes. Logos go on with sublimation, screen print, silicone or embroidery, and we can supply hang tags, polybags and boxes with your branding."),
             ("What about fabric we cannot find?", "We already work with the usual palm, mesh and stretch materials. If your design needs something we do not keep, we source it for you before sampling."),
@@ -291,17 +291,13 @@ def faq_html(items):
 
 
 def links_html(current):
+    """One plain sentence linking the other ranges (replaced the row of pill buttons)."""
     others = [c for c in CATS if c["file"] != current] if current else CATS
-    links = "\n".join(
-        f'                <a class="cat-link" href="{c["file"]}">{esc(c["nav"])} gloves</a>' for c in others
-    )
-    if current != KITS_FILE:
-        links += f'\n                <a class="cat-link" href="{KITS_FILE}">Cycling kits</a>'
-    if current != TEAM_FILE:
-        links += f'\n                <a class="cat-link" href="{TEAM_FILE}">Team gloves</a>'
-    if current != SIZE_FILE:
-        links += f'\n                <a class="cat-link" href="{SIZE_FILE}">Size guide</a>'
-    return links
+    words = [f'<a href="{c["file"]}">{esc(c["nav"])}</a>' for c in others]
+    glove_list = ", ".join(words[:-1]) + " and " + words[-1] if len(words) > 1 else words[0]
+    lead = "We make" if current is None else "We also make"
+    tail = f', and <a href="{KITS_FILE}">jerseys and shorts</a> to match' if current != KITS_FILE else ""
+    return f'                <p class="cat-also">{lead} {glove_list} gloves{tail}.</p>'
 
 
 KITS_FILE = "cycling-kits.html"
@@ -442,7 +438,6 @@ def photo_html(key, wide=False):
     cls = "ws-photo ws-photo--wide" if wide else "ws-photo"
     return f"""            <figure class="{cls}">
                 <img src="{src}" alt="{esc(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">
-                <figcaption>{esc(cap)}</figcaption>
             </figure>"""
 
 
@@ -509,15 +504,11 @@ def category_page(cat, offset):
 
     <section class="cat-section">
         <div class="cat-shell">
-            <h2 class="cat-h2">WE ALSO BUILD</h2>
-            <div class="cat-links">
 {links_html(cat['file'])}
-                <a class="cat-link" href="about.html">About us</a>
-            </div>
             <div class="cat-cta">
                 <div>
                     <h3>Ready to see a sample?</h3>
-                    <p>Tell us what you ride, what you sell and how many you need. A real person replies, not a form robot.</p>
+                    <p>Tell us what you ride and how many pairs you need, and we will make you a sample first.</p>
                 </div>
                 <div class="cat-cta-actions">
                     <a class="btn-explore" href="connect.html">Start your order <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
@@ -612,9 +603,7 @@ def about_page():
     <section class="cat-section cat-section--alt">
         <div class="cat-shell">
             <h2 class="cat-h2">WHAT WE BUILD</h2>
-            <div class="cat-links">
 {links_html(None)}
-            </div>
             <div class="cat-cta">
                 <div>
                     <h3>Talk to us</h3>
@@ -665,7 +654,7 @@ KIT_STEPS = [
 KIT_FAQ = [
     ("Can the gloves match the jersey?", "Yes. We design the gloves, the jersey and the shorts as one kit, so the same print and colours run across all three."),
     ("Can we use our own design?", "Yes. Send us your artwork, a jersey you like or a sketch, and we lay it out on the jersey and shorts for you to check."),
-    ("How much does a kit cost?", "It depends on the pieces, the print and how many you order. Send us the design and the numbers and we quote that exact kit."),
+    ("How much does a kit cost?", "It depends on the pieces, the print and how many you order. Send us the design and the numbers and we quote that exact kit. School, NICA and club teams get a special team discount on top."),
 ]
 
 
@@ -680,7 +669,7 @@ def kit_cards():
                         <img src="assets/kits/{key}-jersey.png" alt="{esc(name)} cycling jersey by Gloves Galore" loading="lazy" decoding="async" width="1000" height="1000">
                         <img class="hg-img-alt" src="assets/kits/{key}-shorts.png" alt="{esc(name)} padded cycling shorts by Gloves Galore" loading="lazy" decoding="async" width="1000" height="1000">
                     </div>
-                    <a class="hg-label" href="connect.html"><span class="hg-name">{esc(name)}</span><span class="hg-year">2026</span></a>
+                    <a class="hg-label" href="connect.html"><span class="hg-name">{esc(name)}</span></a>
                 </article>""")
     return "\n".join(cards)
 
@@ -768,15 +757,11 @@ def kits_page():
 
     <section class="cat-section cat-section--alt">
         <div class="cat-shell">
-            <h2 class="cat-h2">WE ALSO BUILD</h2>
-            <div class="cat-links">
 {links_html(KITS_FILE)}
-                <a class="cat-link" href="about.html">About us</a>
-            </div>
             <div class="cat-cta">
                 <div>
                     <h3>Want a kit in your colours?</h3>
-                    <p>Tell us your team, your colours and how many riders. A real person replies, not a form robot.</p>
+                    <p>Tell us your team, your colours and how many riders you have, and we will design the kit for you to check.</p>
                 </div>
                 <div class="cat-cta-actions">
                     <a class="btn-explore" href="connect.html">Start your order <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
@@ -794,7 +779,7 @@ def kits_page():
 TEAM_FAQ = [
     ("Are you connected to NICA?", "No. We are an independent glove maker. A lot of the teams we make gloves for race in NICA leagues, but the design on the glove belongs to the team."),
     ("Can a parent or the booster club place the order?", "Yes. Whoever looks after the team gear can order. We send one invoice for the whole team and ship everything to one address."),
-    ("How much do team gloves cost?", "It depends on the glove, the print and how many riders you have. Tell us roughly how many pairs you need and we will quote that exact glove."),
+    ("How much do team gloves cost?", "It depends on the glove, the print and how many riders you have. Tell us roughly how many pairs you need and we will quote that exact glove. NICA, school and club teams get a special team discount, and it is already in the quote we send."),
 ]
 
 
@@ -846,7 +831,6 @@ def team_page():
 
             <figure class="story-photo">
                 <img src="assets/workshop/finished-gloves.webp" alt="Three finished pairs of Gloves Galore gloves in red, lime and black on a sewing machine table in our workshop" width="1882" height="836" loading="lazy" decoding="async">
-                <figcaption>Finished pairs on the table they were stitched at, in our workshop.</figcaption>
             </figure>
 
             <h2 class="story-h">Sizes</h2>
@@ -855,13 +839,15 @@ def team_page():
             <h2 class="story-h">Why we don't make single pairs</h2>
             <p>The pattern, the print setup and the cutting take the same work for one pair as they do for a whole team. So one pair would cost far more than it is worth, for you and for us. A team's worth of gloves is a normal order for us, and so is a full season of stock for a club.</p>
 
+            <h2 class="story-h">A better price for teams</h2>
+            <p>NICA teams, school teams, clubs and booster clubs get a special team discount from us. Most of these teams are run by volunteers and paid for by parents, and we would rather make gloves for every rider on the team than have a family skip them because of the price. There is no code and nothing to fill in. Just tell us it is a team order when you write, and the discount goes straight into the quote.</p>
+
             <h2 class="story-h">Timing</h2>
             <p>When you write, tell us the date of your first race. The design, the samples and the shipping all take time, so the earlier you start, the less you have to rush the riders for their sizes. Teams that write to us a couple of months before the season are never in a hurry.</p>
 
             <h2 class="story-h">Who we are</h2>
             <figure class="story-photo">
                 <img src="assets/workshop/sewing-machines.webp" alt="Two sewing machines on white tables in the Gloves Galore workshop" width="1889" height="832" loading="lazy" decoding="async">
-                <figcaption>Our stitching tables. Every pair is sewn here.</figcaption>
             </figure>
             <p>We are a small glove workshop in Sialkot, Pakistan, a city that has made sports gear for more than a hundred years. We do every step ourselves, from the pattern and the cutting to the stitching, printing, checking and packing. When you ask for a change, it is the same people making it, and the finished gloves come to you by courier with tracking.</p>
         </div>
@@ -895,10 +881,6 @@ def team_page():
                     <a class="btn-explore" href="connect.html">Send your logo <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                     <a class="btn-primary" href="{WA_LINK}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
                 </div>
-            </div>
-            <div class="cat-links">
-{links_html(TEAM_FILE)}
-                <a class="cat-link" href="about.html">About us</a>
             </div>
         </div>
     </section>
@@ -1009,10 +991,6 @@ def size_guide_page():
                     <a class="btn-explore" href="connect.html">Ask us <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                     <a class="btn-primary" href="{WA_LINK}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
                 </div>
-            </div>
-            <div class="cat-links">
-{links_html(SIZE_FILE)}
-                <a class="cat-link" href="about.html">About us</a>
             </div>
         </div>
     </section>

@@ -32,7 +32,7 @@
                 <img src="${esc(p.img)}" alt="${esc(p.name)} ${root.GG_categoryWord(p)}gloves by Gloves Galore" loading="lazy" decoding="async" width="900" height="900">
                 ${p.hoverImg ? `<img class="hg-img-alt" src="${esc(p.hoverImg)}" alt="" aria-hidden="true" loading="lazy" decoding="async" width="900" height="900">` : ""}
             </div>
-            <a class="hg-label" href="/gloves/${root.GG_slug(p.name)}/"><span class="hg-name">${esc(p.name)}</span><span class="hg-year">${esc(p.year)}</span></a>
+            <a class="hg-label" href="/gloves/${root.GG_slug(p.name)}/"><span class="hg-name">${esc(p.name)}</span></a>
         </article>`).join("");
 
     root.GG_productsQueryURL = (cfg) => {
