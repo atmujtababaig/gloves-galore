@@ -218,14 +218,7 @@ ${faqHTML}
 
         <section class="cat-section">
             <div class="cat-shell">
-${moreHTML}
-                <div class="cat-links">
-                    ${cat ? `<a class="cat-link" href="${cat[1]}">${cat[0]}</a>` : ''}
-                    <a class="cat-link" href="/team-gloves/">Team gloves</a>
-                    <a class="cat-link" href="/size-guide/">Size guide</a>
-                    <a class="cat-link" href="/blog/">All articles</a>
-                    <a class="cat-link" href="/about/">About us</a>
-                </div>${ctaBlock('Want to see your glove as a sample?', 'Send us the idea and the quantity. Small orders welcome, no design fee, and the first sample is on us.')}
+${moreHTML}${ctaBlock('Want to see your glove as a sample?', 'Send us the idea and the quantity. Small orders welcome, no design fee, and the first sample is on us.')}
             </div>
         </section>`
 
@@ -284,7 +277,7 @@ export function blogIndexPage({articles, siteUrl, nav, footer, headAssets, prelo
         <section class="cat-section">
             <div class="cat-shell">
                 <div class="blog-list">${articles.map((a, i) => card(a, i)).join('')}
-                </div>${ctaBlock('Have a glove in mind?', 'Tell us what you ride, what you sell and how many you need. A real person replies.')}
+                </div>${ctaBlock('Have a glove in mind?', 'Tell us what you ride and how many pairs you need, and we will make you a sample first.')}
             </div>
         </section>`
   return shell({

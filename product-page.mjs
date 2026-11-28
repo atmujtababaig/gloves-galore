@@ -153,7 +153,7 @@ ${paragraphs}
             <div class="cat-shell cat-shell--narrow">
                 <h2 class="cat-h2">ORDERING FOR <span class="outline-text">A TEAM?</span></h2>
                 <div class="cat-lead">
-                    <p>Every rider can have their own size in the same design, from Youth XS to Adult XL. Riders measure their hands with our <a href="/size-guide/">size guide</a> and you send us one list. Free samples come first, so the fit is checked before we make the order.</p>
+                    <p>Every rider can have their own size in the same design, from Youth XS to Adult XL. Riders measure their hands with our <a href="/size-guide/">size guide</a> and you send us one list. Free samples come first, so the fit is checked before we make the order. School, NICA and club teams also get a special team discount.</p>
                     <p>We also make jerseys, shorts and bibs to go with the gloves. How a team order works, step by step, is on our <a href="/team-gloves/">team gloves</a> page.</p>
                 </div>
             </div>
@@ -161,23 +161,13 @@ ${paragraphs}
 
         <section class="cat-section">
             <div class="cat-shell">
-                <h2 class="cat-h2">MORE FROM OUR <span class="outline-text">RANGE</span></h2>
+                <h2 class="cat-h2">MORE FROM OUR RANGE</h2>
                 <div class="product-more">${more}
-                </div>
-                <div class="cat-links">
-                    <a class="cat-link" href="/mtb-gloves/">MTB gloves</a>
-                    <a class="cat-link" href="/bmx-gloves/">BMX gloves</a>
-                    <a class="cat-link" href="/mx-gloves/">MX gloves</a>
-                    <a class="cat-link" href="/gym-gloves/">Gym gloves</a>
-                    <a class="cat-link" href="/ski-gloves/">Ski gloves</a>
-                    <a class="cat-link" href="/cycling-kits/">Cycling kits</a>
-                    <a class="cat-link" href="/team-gloves/">Team gloves</a>
-                    <a class="cat-link" href="/size-guide/">Size guide</a>
                 </div>
                 <div class="cat-cta">
                     <div>
                         <h3>Want this pair with your logo?</h3>
-                        <p>Tell us the colours and the quantity. A real person replies, and the first sample is on us.</p>
+                        <p>Tell us the colours and how many pairs you need, and we will make you a sample first.</p>
                     </div>
                     <div class="cat-cta-actions">
                         <a class="btn-explore" href="/connect/">Start your order <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
