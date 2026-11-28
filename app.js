@@ -1,6 +1,12 @@
 // Preloader lifecycle. It starts immediately from a small head script to avoid a flash of page content.
 // It stays only until the hero image + fonts are ready (min 0.8s so the bar can finish, max 3s).
-const preloader = document.querySelector(".preloader");
+// The head script turns it on for the home page only, once per browser session. Inner pages never wait for it.
+const preloaderEl = document.querySelector(".preloader");
+const preloader = document.documentElement.classList.contains("preloader-active") ? preloaderEl : null;
+if (preloaderEl && !preloader) {
+    preloaderEl.classList.add("is-hidden");
+    preloaderEl.setAttribute("aria-hidden", "true");
+}
 let preloaderReleased = false;
 
 const releasePreloader = () => {

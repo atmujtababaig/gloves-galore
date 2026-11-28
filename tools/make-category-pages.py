@@ -17,7 +17,7 @@ nav = re.search(r"    <!-- Navbar -->.*?    <!-- /Navbar -->\n", connect, re.S).
 footer = re.search(r"    <!-- Contact Footer -->.*?</footer>\n", connect, re.S).group(0)
 head_assets = re.search(r"    <!-- Fonts -->.*?<link rel=\"stylesheet\" href=\"styles.css\">\n", connect, re.S).group(0)
 preloader = re.search(r"    <!-- Page Preloader -->.*?\n    </div>\n", connect, re.S).group(0)
-preloader_script = "    <script>document.documentElement.classList.add('preloader-active');</script>\n"
+preloader_script = ""  # the preloader runs on the home page only (first visit per session)
 
 # ── content ───────────────────────────────────────────────────────────────────
 # Every category page: hero, lead, build list, product grid, process, small-orders, FAQ, links.
@@ -34,11 +34,11 @@ CATS = [
         small_order="A trail crew that wants matching gloves, a bike shop testing its first own-brand run, a brand ordering for a season: we quote all three. Small orders matter to us, because the shop that orders fifty pairs this year is the one ordering five hundred the next.",
         nav="MTB",
         name="MTB gloves",
-        title_html="MTB<br><span class=\"outline-text\">GLOVES</span>",
+        title_html="CUSTOM MTB<br><span class=\"outline-text\">GLOVES</span>",
         hero_img="assets/mtb.jpg",
         hero_alt="Mountain biker wearing custom Gloves Galore MTB gloves",
-        seo_title="Custom MTB Gloves Manufacturer | Gloves Galore, Sialkot",
-        description="Private-label MTB and cycling gloves made in Sialkot, Pakistan. Your colours, your logo, single-layer palms, silicone grip and touchscreen fingers. Free samples, small orders welcome.",
+        seo_title="Custom MTB Team Gloves with Your Logo | Gloves Galore",
+        description="Custom mountain bike gloves for NICA teams, clubs and brands. Your design and logo, youth to adult sizes, free samples and small team orders.",
         subtitle="Mountain bike and cycling gloves built to your design, in your colours, with your brand on them.",
         lead_h2="MOUNTAIN BIKE GLOVES, MADE TO <span class=\"outline-text\">YOUR SPEC</span>",
         lead=[
@@ -56,6 +56,7 @@ CATS = [
         ],
         process_h2="FROM IDEA TO <span class=\"outline-text\">BOXED STOCK</span>",
         faq=[
+            ("Do you make gloves for NICA and school teams?", "Yes. Most of our team orders this year came from school mountain bike teams, many of them in NICA leagues. One order can have youth and adult sizes, and the riders try free samples first. We are not connected to NICA, we just make the gloves."),
             ("Can you copy a glove we already sell?", "Yes. Send us a pair and we will take it apart, match the pattern and materials, and show you a sample before anything else happens. We can also fix whatever you did not like about it."),
             ("Do you print our logo and make the packaging?", "Yes. Logos go on with sublimation, screen print, silicone or embroidery, and we can supply hang tags, polybags and boxes with your branding."),
             ("What about fabric we cannot find?", "We already work with the usual palm, mesh and stretch materials. If your design needs something we do not keep, we source it for you before sampling."),
@@ -73,11 +74,11 @@ CATS = [
         small_order="Most suppliers will not answer an email about twenty pairs. We will. Riders, crews and shops get the same sampling, the same checks and the same packaging as a brand ordering for a whole season. The only difference is the number on the invoice.",
         nav="BMX",
         name="BMX gloves",
-        title_html="BMX<br><span class=\"outline-text\">GLOVES</span>",
+        title_html="CUSTOM BMX<br><span class=\"outline-text\">GLOVES</span>",
         hero_img="assets/bmx.jpg",
         hero_alt="BMX rider in a skatepark bowl wearing custom Gloves Galore BMX gloves",
-        seo_title="Custom BMX Gloves Manufacturer | Gloves Galore, Sialkot",
-        description="Private-label BMX gloves made in Sialkot, Pakistan. Park, street and race gloves in your colours with your logo. Free samples, small team orders welcome.",
+        seo_title="Custom BMX Gloves with Your Logo | Gloves Galore",
+        description="Custom BMX gloves for race teams, crews, shops and brands. Park, street and race builds in your colours with your logo. Free samples, small runs welcome.",
         subtitle="Park, street and race gloves for brands, shops and teams, built in your colours.",
         lead_h2="BMX GLOVES THAT SURVIVE <span class=\"outline-text\">THE SESSION</span>",
         lead=[
@@ -115,8 +116,8 @@ CATS = [
         title_html="MOTOCROSS<br><span class=\"outline-text\">GLOVES</span>",
         hero_img="assets/mx.jpg",
         hero_alt="Motocross rider on a dirt bike wearing custom Gloves Galore MX gloves",
-        seo_title="Custom Motocross (MX) Gloves Manufacturer | Gloves Galore, Sialkot",
-        description="Private-label motocross gloves made in Sialkot, Pakistan: knuckle protection, reinforced palms, your graphics and your logo. Free samples, small orders welcome.",
+        seo_title="Custom Motocross Gloves with Your Logo | Gloves Galore",
+        description="Custom motocross gloves for race teams, dealers and brands: knuckle protection, reinforced palms, your graphics and logo. Free samples, small runs welcome.",
         subtitle="Dirt, dust and full throttle: motocross gloves built around your graphics.",
         lead_h2="MOTOCROSS GLOVES FOR <span class=\"outline-text\">YOUR BRAND</span>",
         lead=[
@@ -153,8 +154,8 @@ CATS = [
         title_html="GYM &amp; LIFTING<br><span class=\"outline-text\">GLOVES</span>",
         hero_img="assets/gym-gloves.png",
         hero_alt="Athlete in a gym wearing custom Gloves Galore weightlifting gloves",
-        seo_title="Custom Gym &amp; Weightlifting Gloves Manufacturer | Gloves Galore, Sialkot",
-        description="Private-label gym and weightlifting gloves made in Sialkot, Pakistan: padded palms, wrist wraps, your logo and packaging. Free samples, small orders welcome.",
+        seo_title="Custom Gym &amp; Lifting Gloves with Your Logo | Gloves Galore",
+        description="Custom gym and weightlifting gloves for gyms, coaches and fitness brands: padded palms, wrist wraps, your logo and packaging. Free samples.",
         subtitle="Lifting gloves for gyms, coaches and fitness brands, your logo, your packaging.",
         lead_h2="LIFTING GLOVES FOR GYMS AND <span class=\"outline-text\">FITNESS BRANDS</span>",
         lead=[
@@ -192,8 +193,8 @@ CATS = [
         title_html="SKI &amp; SNOW<br><span class=\"outline-text\">GLOVES</span>",
         hero_img="assets/skiing-gloves.png",
         hero_alt="Skier on a snowy slope wearing custom Gloves Galore ski gloves",
-        seo_title="Custom Ski &amp; Snowboard Gloves Manufacturer | Gloves Galore, Sialkot",
-        description="Private-label ski and snowboard gloves made in Sialkot, Pakistan: insulation, waterproof membranes, gauntlet cuffs, your branding. Free samples, small orders welcome.",
+        seo_title="Custom Ski &amp; Snowboard Gloves with Your Logo | Gloves Galore",
+        description="Custom ski and snowboard gloves for clubs, schools and brands: insulation, waterproof membranes, gauntlet cuffs and your branding. Free samples.",
         subtitle="Insulated ski and snowboard gloves, built warm and built to your design.",
         lead_h2="SKI AND SNOWBOARD GLOVES, <span class=\"outline-text\">YOUR WAY</span>",
         lead=[
@@ -242,14 +243,14 @@ def process_for(cat):
 
 def hero(cat):
     return f"""    <section class="cat-hero">
-        <img class="cat-hero-img" src="{cat['hero_img']}" alt="{esc(cat['hero_alt'])}" fetchpriority="high" decoding="async">
+        <img class="cat-hero-img" src="{cat['hero_img']}" alt="{esc(cat['hero_alt'])}" fetchpriority="high" decoding="async"{(' style="object-position: ' + cat['hero_pos'] + '"') if cat.get('hero_pos') else ''}>
         <div class="cat-hero-shade" aria-hidden="true"></div>
         <div class="cat-hero-content">
-            <span class="connect-eyebrow">Custom manufacturing</span>
+            <span class="connect-eyebrow">{cat.get("eyebrow", "Custom manufacturing")}</span>
             <h1 class="connect-title">{cat['title_html']}</h1>
             <p class="connect-subtitle">{esc(cat['subtitle'])}</p>
             <div class="cat-hero-actions">
-                <a class="btn-explore" href="connect.html">Get a free sample <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                <a class="btn-explore" href="connect.html">{cat.get("cta", "Get a free sample")} <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                 <a class="btn-primary" href="{WA_LINK}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
             </div>
         </div>
@@ -294,7 +295,18 @@ def links_html(current):
     links = "\n".join(
         f'                <a class="cat-link" href="{c["file"]}">{esc(c["nav"])} gloves</a>' for c in others
     )
+    if current != KITS_FILE:
+        links += f'\n                <a class="cat-link" href="{KITS_FILE}">Cycling kits</a>'
+    if current != TEAM_FILE:
+        links += f'\n                <a class="cat-link" href="{TEAM_FILE}">Team gloves</a>'
+    if current != SIZE_FILE:
+        links += f'\n                <a class="cat-link" href="{SIZE_FILE}">Size guide</a>'
     return links
+
+
+KITS_FILE = "cycling-kits.html"
+TEAM_FILE = "team-gloves.html"
+SIZE_FILE = "size-guide.html"
 
 
 # The plain facts a buyer asks before anything else. Same on every category page.
@@ -619,13 +631,402 @@ def about_page():
     return shell(
         "about.html",
         "About Gloves Galore | Custom Glove Manufacturer in Sialkot",
-        "Gloves Galore is a private-label glove manufacturer in Sialkot, Pakistan. We build MTB, BMX, motocross, gym and ski gloves for other brands, teams and shops, with free samples and small orders welcome.",
+        "Gloves Galore makes custom gloves in Sialkot, Pakistan for teams, clubs, shops and brands: MTB, BMX, motocross, gym and ski. Free samples, small orders.",
         jsonld,
         body,
     )
 
 
+# ── cycling kits page ─────────────────────────────────────────────────────────
+# Jersey + padded shorts designs (images in assets/kits/, cut out of the approved designs in
+# gloves-galore-marketing/jersey/kit-designs/final/). Card shows the jersey, hover shows the shorts.
+KITS = [
+    ("Slipstream", "kit1"),
+    ("Static", "kit3"),
+    ("Arrowhead", "kit4"),
+    ("Fade", "kit5"),
+]
+
+KIT_SPECS = [
+    ("Full-length front zip", "The jersey opens all the way down, with a stand collar and raglan sleeves."),
+    ("All-over sublimated print", "The design is printed into the fabric edge to edge, so front, back and sleeves carry it without seams breaking the lines."),
+    ("Padded shorts", "Cycling shorts with a chamois pad, a wide waistband and grippers on the leg bands."),
+    ("Print that matches", "The shorts take the same graphics on the side panels, and the same print can go on your gloves."),
+    ("Your colours, your logo", "Any design here can be rebuilt in your team colours with your logo, or we start from your own sketch."),
+]
+
+KIT_STEPS = [
+    ("Pick a design or send yours", "Start from one of the kits below, a jersey you already wear, or a rough sketch with your colours and logo."),
+    ("We lay it out", "You get the jersey, shorts and gloves shown together in your colours before anything is printed."),
+    ("Sizes and numbers", "Send us the sizes and how many of each you need, and we quote that exact kit."),
+    ("Production", "Once you approve the layout, the kit goes into production with your branding on it."),
+]
+
+KIT_FAQ = [
+    ("Can the gloves match the jersey?", "Yes. We design the gloves, the jersey and the shorts as one kit, so the same print and colours run across all three."),
+    ("Can we use our own design?", "Yes. Send us your artwork, a jersey you like or a sketch, and we lay it out on the jersey and shorts for you to check."),
+    ("How much does a kit cost?", "It depends on the pieces, the print and how many you order. Send us the design and the numbers and we quote that exact kit."),
+]
+
+
+def kit_cards():
+    cards = []
+    for name, key in KITS:
+        cards.append(f"""                <article class="hg-item">
+                    <svg class="hg-border hg-border--base" viewBox="0 0 407 411" preserveAspectRatio="none" aria-hidden="true"><path class="n-desk" d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H263.329a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 210.862 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/><path class="n-wide" d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H150a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 97.533 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/></svg>
+                    <svg class="hg-border hg-border--lime" viewBox="0 0 407 411" preserveAspectRatio="none" aria-hidden="true"><path class="n-desk" d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H263.329a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 210.862 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/><path class="n-wide" d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H150a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 97.533 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/></svg>
+                    <a class="hg-link" href="connect.html" aria-label="Ask about the {esc(name)} cycling kit"></a>
+                    <div class="hg-media has-alt">
+                        <img src="assets/kits/{key}-jersey.png" alt="{esc(name)} cycling jersey by Gloves Galore" loading="lazy" decoding="async" width="1000" height="1000">
+                        <img class="hg-img-alt" src="assets/kits/{key}-shorts.png" alt="{esc(name)} padded cycling shorts by Gloves Galore" loading="lazy" decoding="async" width="1000" height="1000">
+                    </div>
+                    <a class="hg-label" href="connect.html"><span class="hg-name">{esc(name)}</span><span class="hg-year">2026</span></a>
+                </article>""")
+    return "\n".join(cards)
+
+
+def kits_page():
+    cat = dict(
+        file=KITS_FILE,
+        title_html="CYCLING<br><span class=\"outline-text\">KITS</span>",
+        hero_img="assets/kits/kits-hero.jpg",
+        hero_alt="Mountain biker in a black and lime Gloves Galore jersey, padded shorts and Volt Arrow gloves",
+        subtitle="Jerseys and padded shorts in your colours, designed to match your team gloves.",
+        cta="Ask for a kit quote",
+        hero_pos="60% 12%",
+    )
+    description = "Custom cycling jerseys and padded shorts with an all-over sublimated print, designed as one kit with your team gloves. Your colours, your logo."
+    seo_title = "Custom Cycling Jerseys and Shorts for Teams | Gloves Galore"
+    faq_cat = dict(faq=KIT_FAQ)
+    qa = ",".join(
+        '{"@type":"Question","name":' + json.dumps(q) + ',"acceptedAnswer":{"@type":"Answer","text":' + json.dumps(a) + '}}'
+        for q, a in KIT_FAQ
+    )
+    jsonld = (
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"Service",'
+        '"serviceType":"Custom cycling kit manufacturing","name":"Custom cycling jerseys and shorts",'
+        f'"description":"{esc(description)}",'
+        '"provider":{"@type":"Organization","name":"Gloves Galore","url":"{{SITE_URL}}/"},'
+        '"areaServed":"Worldwide",'
+        f'"url":"{{{{SITE_URL}}}}/{KITS_FILE}"'
+        "}</script>\n    "
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
+        '{"@type":"ListItem","position":1,"name":"Home","item":"{{SITE_URL}}/"},'
+        f'{{"@type":"ListItem","position":2,"name":"Cycling kits","item":"{{{{SITE_URL}}}}/{KITS_FILE}"}}'
+        "]}</script>\n    "
+        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[' + qa + ']}</script>'
+    )
+    body = f"""{hero(cat)}
+    <section class="cat-section">
+        <div class="cat-shell cat-shell--narrow">
+            <h2 class="cat-h2">THE FULL KIT, NOT JUST <span class="outline-text">THE GLOVES</span></h2>
+            <div class="cat-lead">
+                <p>A team reads as one when the gloves, the jersey and the shorts share the same print. We design all three together, so the lines on the glove carry on across the chest and down the legs.</p>
+                <p>Every kit below can be rebuilt in your colours with your logo, or we start from your own sketch.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cat-section cat-section--alt">
+        <div class="cat-shell">
+            <h2 class="cat-h2">OUR KIT <span class="outline-text">DESIGNS</span></h2>
+            <p class="cat-note">Hover a kit to see its matching shorts.</p>
+            <div class="helmet-grid">
+{kit_cards()}
+            </div>
+        </div>
+    </section>
+
+    <section class="cat-section">
+        <div class="cat-shell">
+            <h2 class="cat-h2">WHAT GOES INTO <span class="outline-text">THE KIT</span></h2>
+            <ul class="cat-specs">
+{specs_html(KIT_SPECS)}
+            </ul>
+        </div>
+    </section>
+
+    <section class="cat-section cat-section--alt">
+        <div class="cat-shell">
+            <h2 class="cat-h2">FROM DESIGN TO <span class="outline-text">TEAM KIT</span></h2>
+            <ol class="cat-steps">
+{process_html(KIT_STEPS)}
+            </ol>
+        </div>
+    </section>
+
+    <section class="cat-section">
+        <div class="cat-shell cat-shell--narrow">
+            <h2 class="cat-h2">QUESTIONS WE GET <span class="outline-text">A LOT</span></h2>
+            <div class="cat-faq">
+{faq_html(KIT_FAQ)}
+            </div>
+        </div>
+    </section>
+
+    <section class="cat-section cat-section--alt">
+        <div class="cat-shell">
+            <h2 class="cat-h2">WE ALSO BUILD</h2>
+            <div class="cat-links">
+{links_html(KITS_FILE)}
+                <a class="cat-link" href="about.html">About us</a>
+            </div>
+            <div class="cat-cta">
+                <div>
+                    <h3>Want a kit in your colours?</h3>
+                    <p>Tell us your team, your colours and how many riders. A real person replies, not a form robot.</p>
+                </div>
+                <div class="cat-cta-actions">
+                    <a class="btn-explore" href="connect.html">Start your order <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                    <a class="btn-primary" href="{WA_LINK}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+"""
+    return shell(KITS_FILE, seo_title, description, jsonld, body)
+
+
+# ── team gloves page (NICA, school and club teams) ────────────────────────────
+# Written the way Mujtaba writes (plain, first person plural, real details, no slogans).
+TEAM_FAQ = [
+    ("Are you connected to NICA?", "No. We are an independent glove maker. A lot of the teams we make gloves for race in NICA leagues, but the design on the glove belongs to the team."),
+    ("Can a parent or the booster club place the order?", "Yes. Whoever looks after the team gear can order. We send one invoice for the whole team and ship everything to one address."),
+    ("How much do team gloves cost?", "It depends on the glove, the print and how many riders you have. Tell us roughly how many pairs you need and we will quote that exact glove."),
+]
+
+
+def team_page():
+    cat = dict(
+        file=TEAM_FILE,
+        title_html="TEAM<br><span class=\"outline-text\">GLOVES</span>",
+        hero_img="assets/team/team-hands.jpg",
+        hero_alt="A high school mountain biker's hands on the handlebars, wearing yellow Gloves Galore team gloves",
+        subtitle="Gloves for school and club mountain bike teams, made with your team's logo and colours.",
+        eyebrow="For school and club teams",
+        cta="Send us your logo",
+    )
+    description = "Custom gloves for NICA, school and club mountain bike teams. Your logo and colours, youth and adult sizes in one order, and free samples first."
+    seo_title = "Custom MTB Team Gloves for NICA and School Teams | Gloves Galore"
+    qa = ",".join(
+        '{"@type":"Question","name":' + json.dumps(q) + ',"acceptedAnswer":{"@type":"Answer","text":' + json.dumps(a) + '}}'
+        for q, a in TEAM_FAQ
+    )
+    jsonld = (
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"Service",'
+        '"serviceType":"Custom team gloves","name":"Custom MTB team gloves",'
+        f'"description":"{esc(description)}",'
+        '"provider":{"@type":"Organization","name":"Gloves Galore","url":"{{SITE_URL}}/"},'
+        '"areaServed":"US",'
+        f'"url":"{{{{SITE_URL}}}}/{TEAM_FILE}"'
+        "}</script>\n    "
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
+        '{"@type":"ListItem","position":1,"name":"Home","item":"{{SITE_URL}}/"},'
+        f'{{"@type":"ListItem","position":2,"name":"Team gloves","item":"{{{{SITE_URL}}}}/{TEAM_FILE}"}}'
+        "]}</script>\n    "
+        '<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[' + qa + ']}</script>'
+    )
+    body = f"""{hero(cat)}
+    <section class="cat-section">
+        <div class="cat-shell cat-shell--narrow story">
+            <p class="story-lead">Most of our orders this year came from school mountain bike teams in the US, a lot of them NICA teams in Texas, California and Florida. Usually the coach, or a parent from the booster club, writes to us, says they want gloves that go with the team kit, and asks how it works. This page answers the questions they ask us, so you know what to expect before you write.</p>
+
+            <h2 class="story-h">What we need from you</h2>
+            <p>Your team logo, and a photo of your jersey if you have one. If there is no jersey design yet, just tell us the team colours. That is enough for our designer to start.</p>
+
+            <h2 class="story-h">The design</h2>
+            <p>Our designer puts two or three designs on our glove and sends them to you as pictures. You can pick one as it is, or mix them. One California team took the back of one design, the palm of another and the cuff of a third, and that is completely fine. We keep changing it until it looks like your team, and you don't pay anything for the design.</p>
+
+            <h2 class="story-h">Samples before the order</h2>
+            <p>Before the team orders anything, we make sample pairs in two or three sizes so the riders can put them on and ride in them. The samples are free. You only pay the courier, and we send you photos and a video of the samples before they leave, so you see exactly what is coming.</p>
+
+            <figure class="story-photo">
+                <img src="assets/workshop/finished-gloves.webp" alt="Three finished pairs of Gloves Galore gloves in red, lime and black on a sewing machine table in our workshop" width="1882" height="836" loading="lazy" decoding="async">
+                <figcaption>Finished pairs on the table they were stitched at, in our workshop.</figcaption>
+            </figure>
+
+            <h2 class="story-h">Sizes</h2>
+            <p>The same design is made in youth and adult sizes, from Youth XS to Adult XL, so the smallest rider and the coach wear the same glove. Each rider measures their hand with our <a href="{SIZE_FILE}">size guide</a>, which takes two minutes with a tape measure, and you send us one list for the whole team. If it is easier, we also make an order page for your team where riders or parents can fill in their sizes.</p>
+
+            <h2 class="story-h">Why we don't make single pairs</h2>
+            <p>The pattern, the print setup and the cutting take the same work for one pair as they do for a whole team. So one pair would cost far more than it is worth, for you and for us. A team's worth of gloves is a normal order for us, and so is a full season of stock for a club.</p>
+
+            <h2 class="story-h">Timing</h2>
+            <p>When you write, tell us the date of your first race. The design, the samples and the shipping all take time, so the earlier you start, the less you have to rush the riders for their sizes. Teams that write to us a couple of months before the season are never in a hurry.</p>
+
+            <h2 class="story-h">Who we are</h2>
+            <figure class="story-photo">
+                <img src="assets/workshop/sewing-machines.webp" alt="Two sewing machines on white tables in the Gloves Galore workshop" width="1889" height="832" loading="lazy" decoding="async">
+                <figcaption>Our stitching tables. Every pair is sewn here.</figcaption>
+            </figure>
+            <p>We are a small glove workshop in Sialkot, Pakistan, a city that has made sports gear for more than a hundred years. We do every step ourselves, from the pattern and the cutting to the stitching, printing, checking and packing. When you ask for a change, it is the same people making it, and the finished gloves come to you by courier with tracking.</p>
+        </div>
+    </section>
+
+    <section class="cat-section cat-section--alt">
+        <div class="cat-shell">
+            <h2 class="cat-h2">GLOVES WE HAVE MADE BEFORE</h2>
+            <p class="cat-note">Any of these can be redone in your team's colours with your logo.</p>
+            <div class="helmet-grid" data-products="8" data-offset="0" data-category="mtb"></div>
+        </div>
+    </section>
+
+    <section class="cat-section">
+        <div class="cat-shell cat-shell--narrow">
+            <h2 class="cat-h2">A FEW MORE QUESTIONS</h2>
+            <div class="cat-faq">
+{faq_html(TEAM_FAQ)}
+            </div>
+        </div>
+    </section>
+
+    <section class="cat-section cat-section--alt">
+        <div class="cat-shell">
+            <div class="cat-cta">
+                <div>
+                    <h3>Write to us about your team</h3>
+                    <p>Send the logo, the colours and roughly how many riders you have. Mujtaba replies himself.</p>
+                </div>
+                <div class="cat-cta-actions">
+                    <a class="btn-explore" href="connect.html">Send your logo <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                    <a class="btn-primary" href="{WA_LINK}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+                </div>
+            </div>
+            <div class="cat-links">
+{links_html(TEAM_FILE)}
+                <a class="cat-link" href="about.html">About us</a>
+            </div>
+        </div>
+    </section>
+"""
+    return shell(TEAM_FILE, seo_title, description, jsonld, body)
+
+
+# ── size guide (same numbers as gloves-galore-marketing/size-guide/size-guide.png) ──
+SIZES = [  # size, around the palm (in), hand length (in)
+    ("Youth XS", 5.2, 5.6, 5.8, 6.1),
+    ("Youth S", 5.6, 6.0, 6.1, 6.3),
+    ("Youth M", 6.0, 6.4, 6.3, 6.5),
+    ("Youth L / Adult XS", 6.4, 7.0, 6.5, 6.8),
+    ("Adult S", 7.0, 8.0, 6.8, 7.0),
+    ("Adult M", 8.0, 9.0, 7.0, 7.4),
+    ("Adult L", 9.0, 9.75, 7.4, 7.8),
+    ("Adult XL", 9.75, 10.5, 7.8, 8.3),
+]
+
+
+def _num(x):
+    return f"{x:g}"
+
+
+def size_rows():
+    rows = []
+    for name, a1, a2, b1, b2 in SIZES:
+        rows.append(f"""                    <tr>
+                        <th scope="row">{esc(name)}</th>
+                        <td>{_num(a1)} to {_num(a2)} in<span>{a1 * 2.54:.1f} to {a2 * 2.54:.1f} cm</span></td>
+                        <td>{_num(b1)} to {_num(b2)} in<span>{b1 * 2.54:.1f} to {b2 * 2.54:.1f} cm</span></td>
+                    </tr>""")
+    return "\n".join(rows)
+
+
+def size_guide_page():
+    cat = dict(
+        file=SIZE_FILE,
+        title_html="GLOVE SIZE<br><span class=\"outline-text\">GUIDE</span>",
+        hero_img="assets/team/measure-hand.jpg",
+        hero_alt="A soft tape measure wrapped around a young rider's palm to find the glove size",
+        subtitle="How to measure a rider's hand and find the right glove size, for kids and adults.",
+        eyebrow="Before you order",
+        cta="Ask us about a size",
+    )
+    description = "Glove size chart for youth and adult riders, Youth XS to Adult XL, in inches and centimetres, and how to measure a hand with a tape."
+    seo_title = "Youth and Adult MTB Glove Size Chart | Gloves Galore"
+    jsonld = (
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":['
+        '{"@type":"ListItem","position":1,"name":"Home","item":"{{SITE_URL}}/"},'
+        f'{{"@type":"ListItem","position":2,"name":"Size guide","item":"{{{{SITE_URL}}}}/{SIZE_FILE}"}}'
+        "]}</script>"
+    )
+    body = f"""{hero(cat)}
+    <section class="cat-section">
+        <div class="cat-shell cat-shell--narrow story">
+            <p class="story-lead">To pick a glove size you only need two numbers: how big the hand is around the palm, and how long it is. Use a soft tape measure, the kind used for sewing. If you only have a ruler, wrap a piece of string around the hand, mark where it meets, and measure the string.</p>
+
+            <figure class="story-photo story-photo--diagram">
+                <img src="assets/size-guide/hands.png" alt="Diagram of two hands: A is the measurement around the palm below the knuckles, B is the length from the wrist to the tip of the middle finger" width="1732" height="1380" loading="lazy" decoding="async">
+            </figure>
+
+            <h2 class="story-h">A. Around the palm</h2>
+            <p>Wrap the tape around the widest part of the palm, just below the knuckles, and leave the thumb out. Keep the hand flat with the fingers together, and don't pull the tape tight.</p>
+
+            <h2 class="story-h">B. Hand length</h2>
+            <p>Measure from the crease where the palm meets the wrist to the tip of the middle finger.</p>
+
+            <h2 class="story-h">Which hand?</h2>
+            <p>Measure the hand the rider writes with. It is usually a little bigger than the other one.</p>
+        </div>
+    </section>
+
+    <section class="cat-section cat-section--alt">
+        <div class="cat-shell cat-shell--narrow story">
+            <h2 class="cat-h2">SIZE CHART</h2>
+            <div class="size-table-wrap">
+                <table class="size-table">
+                    <thead>
+                        <tr><th scope="col">Size</th><th scope="col">A. Around the palm</th><th scope="col">B. Hand length</th></tr>
+                    </thead>
+                    <tbody>
+{size_rows()}
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 class="story-h">Between two sizes</h2>
+            <p>Take the bigger one. A glove that is a little loose is fine on the bike, but a tight one pinches the fingers on a long ride.</p>
+
+            <h2 class="story-h">Riders who are still growing</h2>
+            <p>If a young rider is near the top of a youth size, the next size up will usually last them the whole season.</p>
+
+            <h2 class="story-h">Ordering for a team</h2>
+            <p>Ask every rider to measure at home and send you the size, then send us one list with all the names and sizes. We can make the sample pairs in two or three of those sizes first, so the riders can check the fit before the full order. How the rest works is on our <a href="{TEAM_FILE}">team gloves</a> page.</p>
+        </div>
+    </section>
+
+    <section class="cat-section">
+        <div class="cat-shell">
+            <div class="cat-cta">
+                <div>
+                    <h3>Not sure about a size?</h3>
+                    <p>Send us the two numbers and we will tell you which size to order.</p>
+                </div>
+                <div class="cat-cta-actions">
+                    <a class="btn-explore" href="connect.html">Ask us <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
+                    <a class="btn-primary" href="{WA_LINK}" target="_blank" rel="noopener noreferrer">WhatsApp us</a>
+                </div>
+            </div>
+            <div class="cat-links">
+{links_html(SIZE_FILE)}
+                <a class="cat-link" href="about.html">About us</a>
+            </div>
+        </div>
+    </section>
+"""
+    return shell(SIZE_FILE, seo_title, description, jsonld, body)
+
+
 written = []
+(SITE / KITS_FILE).write_text(kits_page(), encoding="utf-8")
+written.append(KITS_FILE)
+(SITE / TEAM_FILE).write_text(team_page(), encoding="utf-8")
+written.append(TEAM_FILE)
+(SITE / SIZE_FILE).write_text(size_guide_page(), encoding="utf-8")
+written.append(SIZE_FILE)
 for i, cat in enumerate(CATS):
     (SITE / cat["file"]).write_text(category_page(cat, (i * 2) % 10), encoding="utf-8")
     written.append(cat["file"])

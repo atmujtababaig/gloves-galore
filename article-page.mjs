@@ -95,7 +95,7 @@ ${jsonLd.map((o) => `    <script type="application/ld+json">${JSON.stringify(o)}
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-${headAssets}    <script>document.documentElement.classList.add('preloader-active');</script>
+${headAssets}
 </head>
 
 <body>
@@ -221,6 +221,8 @@ ${faqHTML}
 ${moreHTML}
                 <div class="cat-links">
                     ${cat ? `<a class="cat-link" href="${cat[1]}">${cat[0]}</a>` : ''}
+                    <a class="cat-link" href="/team-gloves/">Team gloves</a>
+                    <a class="cat-link" href="/size-guide/">Size guide</a>
                     <a class="cat-link" href="/blog/">All articles</a>
                     <a class="cat-link" href="/about/">About us</a>
                 </div>${ctaBlock('Want to see your glove as a sample?', 'Send us the idea and the quantity. Small orders welcome, no design fee, and the first sample is on us.')}
