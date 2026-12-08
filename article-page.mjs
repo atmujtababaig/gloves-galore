@@ -246,7 +246,7 @@ function card(a, i = 99) {
 // ---------- /blog/ ----------
 export function blogIndexPage({articles, siteUrl, nav, footer, headAssets, preloader}) {
   const url = `${siteUrl}/blog/`
-  const description = 'Guides for brands, teams and shops making their own gloves: prices, materials, samples, sizing and how production works, from our workshop in Sialkot.'
+  const description = 'Guides for brands, teams and shops making their own gloves: prices, materials, samples, sizing and how production works, from our own workshop.'
   const jsonLd = [
     {
       '@context': 'https://schema.org',
