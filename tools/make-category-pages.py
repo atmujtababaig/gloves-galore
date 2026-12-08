@@ -629,12 +629,7 @@ def about_page():
 # ── cycling kits page ─────────────────────────────────────────────────────────
 # Jersey + padded shorts designs (images in assets/kits/, cut out of the approved designs in
 # gloves-galore-marketing/jersey/kit-designs/final/). Card shows the jersey, hover shows the shorts.
-KITS = [
-    ("Slipstream", "kit1"),
-    ("Static", "kit3"),
-    ("Arrowhead", "kit4"),
-    ("Fade", "kit5"),
-]
+KITS = [(k["name"], k["key"], k["slug"]) for k in json.loads((SITE / "kits.json").read_text())]
 
 KIT_SPECS = [
     ("Full-length front zip", "The jersey opens all the way down, with a stand collar and raglan sleeves."),
@@ -660,16 +655,16 @@ KIT_FAQ = [
 
 def kit_cards():
     cards = []
-    for name, key in KITS:
+    for name, key, slug in KITS:
         cards.append(f"""                <article class="hg-item">
                     <svg class="hg-border hg-border--base" viewBox="0 0 407 411" preserveAspectRatio="none" aria-hidden="true"><path class="n-desk" d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H263.329a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 210.862 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/><path class="n-wide" d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H150a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 97.533 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/></svg>
                     <svg class="hg-border hg-border--lime" viewBox="0 0 407 411" preserveAspectRatio="none" aria-hidden="true"><path class="n-desk" d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H263.329a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 210.862 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/><path class="n-wide" d="M8 1h390.89a7 7 0 0 1 7 7v356.983a7 7 0 0 1-7 7H150a23.999 23.999 0 0 0-18.766 9.038l-16.499 20.694A21.999 21.999 0 0 1 97.533 410H8a7 7 0 0 1-7-7V8a7 7 0 0 1 7-7Z"/></svg>
-                    <a class="hg-link" href="connect.html" aria-label="Ask about the {esc(name)} cycling kit"></a>
+                    <a class="hg-link" href="/kits/{slug}/" aria-label="{esc(name)} cycling kit"></a>
                     <div class="hg-media has-alt">
                         <img src="assets/kits/{key}-jersey.png" alt="{esc(name)} cycling jersey by Gloves Galore" loading="lazy" decoding="async" width="1000" height="1000">
                         <img class="hg-img-alt" src="assets/kits/{key}-shorts.png" alt="{esc(name)} padded cycling shorts by Gloves Galore" loading="lazy" decoding="async" width="1000" height="1000">
                     </div>
-                    <a class="hg-label" href="connect.html"><span class="hg-name">{esc(name)}</span></a>
+                    <a class="hg-label" href="/kits/{slug}/"><span class="hg-name">{esc(name)}</span></a>
                 </article>""")
     return "\n".join(cards)
 

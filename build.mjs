@@ -14,6 +14,7 @@ import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import sharp from 'sharp'
 import {productPage} from './product-page.mjs'
+import {kitPage} from './kit-page.mjs'
 import {articlePage, blogIndexPage} from './article-page.mjs'
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url))
@@ -194,6 +195,19 @@ for (const [i, product] of withSlugs.entries()) {
   productPaths.push(`/gloves/${product.slug}/`)
 }
 
+// ---------- 3b2. one page per cycling kit: /kits/<slug>/ from kits.json ----------
+const kits = JSON.parse(await read('kits.json'))
+for (const [i, kit] of kits.entries()) {
+  const others = kits.slice(i + 1).concat(kits.slice(0, i)).slice(0, 3)
+  const file = `kits/${kit.slug}.html`
+  let html = kitPage({kit, others, siteUrl: SITE_URL, nav: navBlock, footer: footerBlock, headAssets: headBlock, preloader: preloaderBlock})
+  // kit pages are built after the image step, so point them at the optimised .webp files here
+  for (const [from, to] of Object.entries(renamed)) html = html.split(from).join(to)
+  files[file] = html
+  PAGES.push(file)
+  productPaths.push(`/kits/${kit.slug}/`)
+}
+
 // ---------- 3c. blog: /blog/ and /blog/<slug>/ from the Sanity "article" documents ----------
 const ARTICLES_QUERY = `*[_type == "article" && defined(slug.current) && !(_id in path("drafts.**"))] | order(publishedAt desc) {
   title, "slug": slug.current, description, author, publishedAt, "updatedAt": _updatedAt, category,
@@ -341,7 +355,7 @@ if (files['forms.js'].includes('PASTE_APPS_SCRIPT_URL')) warnings.push('forms ar
 if (/1234567/.test(PAGES.map((p) => files[p]).join(''))) warnings.push('placeholder phone number (1234567) still on the site')
 
 console.log(`Built ${SITE_URL}`)
-console.log(`  ${products.length} products written into index.html, ${productPaths.length} glove pages built`)
+console.log(`  ${products.length} products written into index.html, ${productPaths.length} glove and kit pages built`)
 console.log(`  ${articles.length} blog articles built`)
 console.log(`  images: ${used.size} files, ${(before / 1048576).toFixed(1)} MB → ${(after / 1048576).toFixed(1)} MB`)
 for (const w of warnings) console.log(`  ⚠ ${w}`)
