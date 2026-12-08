@@ -131,12 +131,12 @@ ${nav}
                 <div class="product-intro">
                     <p class="product-breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> ${cat ? `<a href="${cat.page}">${esc(cat.label)}</a>` : '<a href="/team-gloves/">Team gloves</a>'}</p>
                     <h1 class="glove-title">${esc(name)}</h1>
-                    <p class="product-tag">${cat ? 'Our own ' + esc(cat.inText) + ' glove' : 'Our own build'}${product.year ? ' · ' + esc(product.year) : ''}</p>
+                    <p class="product-tag">${cat ? 'Our own ' + esc(cat.inText) + ' glove' : 'Our own build'}</p>
 ${paragraphs}
                     <div class="cat-hero-actions product-actions">
                         <a class="btn-explore" href="/connect/">Get this in your colours <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                    <p class="product-hint">Click the photo to open it big and zoom in.</p>
+                    <p class="product-hint">Tap or click the photo to open it big and zoom in.</p>
                 </div>
             </div>
         </section>

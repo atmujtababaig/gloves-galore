@@ -121,7 +121,7 @@ ${paragraphs}
                     <div class="cat-hero-actions product-actions">
                         <a class="btn-explore" href="/connect/">Get this kit in your colours <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span></a>
                     </div>
-                    <p class="product-hint">Click the photo to open it big and zoom in.</p>
+                    <p class="product-hint">Tap or click the photo to open it big and zoom in.</p>
                 </div>
             </div>
         </section>
