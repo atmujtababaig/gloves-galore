@@ -12,8 +12,8 @@
     --fs-h2: clamp(2.1rem, 3.6vw, 3.1rem);
     --fs-h3: clamp(1.4rem, 2vw, 1.7rem);
     --fs-h4: 1.25rem;
-    --fs-lead: clamp(1rem, 1.2vw, 1.0625rem);
-    --fs-body: 0.9375rem;
+    --fs-lead: 0.875rem; /* Voler uses one 14px size for all running text */
+    --fs-body: 0.875rem;
     --fs-small: 0.8125rem;
     --fs-btn: 1.05rem;
     --fs-label: 0.75rem;
@@ -435,7 +435,8 @@ body {
     color: #f1f5f9;
     /* Tailwind's text-slate-100 */
     overflow-x: hidden;
-    line-height: 1.5;
+    font-size: var(--fs-body); /* 14px, same as Voler's body text */
+    line-height: 1.6;
 }
 
 a {
