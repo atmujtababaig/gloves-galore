@@ -131,7 +131,7 @@ __NAV__
 
                 <dl class="order-summary team-list-sum" id="teamListSum"></dl>
 
-                <h3 class="team-sub">Pairs per design and size</h3>
+                <h3 class="team-sub">Pairs per glove and size</h3>
                 <div class="team-table-wrap"><table class="team-table" id="teamTotals"></table></div>
 
                 <h3 class="team-sub">Everyone on the list</h3>
@@ -349,17 +349,22 @@ SCRIPT = r"""
             $("teamListSum").innerHTML = `<div class="order-summary-total"><dt>Total pairs</dt><dd>${live.length}</dd></div>` + (roles.length > 1 ? roleSum : "");
 
             const names = designs.map((d) => d.name);
+            // gloves shown as small pictures, not by our design numbers
+            const pic = (name, cls) => {
+                const d = designs.find((x) => x.name === name);
+                return d ? `<img class="${cls}" src="/${esc(d.images[0].src)}" alt="${esc(name)}" title="${esc(name)}">` : esc(name);
+            };
             const sizes = team.sizes;
             const cell = (d, s) => count((x) => x.design === d && x.size === s);
             $("teamTotals").innerHTML =
-                `<thead><tr><th>Size</th>${names.map((d) => `<th>${esc(d)}</th>`).join("")}<th>All</th></tr></thead><tbody>` +
+                `<thead><tr><th>Size</th>${names.map((d) => `<th class="team-th-pic">${pic(d, "team-pic-head")}</th>`).join("")}<th>All</th></tr></thead><tbody>` +
                 sizes.map((s) => `<tr><td>${esc(s)}</td>${names.map((d) => `<td>${cell(d, s) || ""}</td>`).join("")}<td>${count((x) => x.size === s) || ""}</td></tr>`).join("") +
                 `</tbody><tfoot><tr><td>Total</td>${names.map((d) => `<td>${count((x) => x.design === d)}</td>`).join("")}<td>${live.length}</td></tr></tfoot>`;
 
-            $("teamEntries").innerHTML = rows.length ? `<thead><tr><th>Name</th>${roles.length ? "<th>Role</th>" : ""}<th>Design</th><th>Size</th><th>Note</th><th>Added</th><th></th></tr></thead><tbody>` +
+            $("teamEntries").innerHTML = rows.length ? `<thead><tr><th>Name</th>${roles.length ? "<th>Role</th>" : ""}<th>Glove</th><th>Size</th><th>Note</th><th>Added</th><th></th></tr></thead><tbody>` +
                 [...rows].reverse().map((r) => `<tr${r.replaced ? ' class="team-replaced"' : ""}>
                     <td>${esc(r.name)}${r.replaced ? ' <span class="team-tag">replaced</span>' : ""}</td>${roles.length ? `<td>${esc(r.role)}</td>` : ""}
-                    <td>${esc(r.design)}</td><td>${esc(r.size)}</td><td>${esc(r.note)}</td>
+                    <td>${pic(r.design, "team-pic-row")}</td><td>${esc(r.size)}</td><td>${esc(r.note)}</td>
                     <td>${new Date(r.date).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</td>
                     <td><button type="button" class="team-remove" data-id="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">Remove</button></td></tr>`).join("") + "</tbody>"
                 : `<tbody><tr><td>Nobody has added a pair yet. Send your riders the rider link.</td></tr></tbody>`;

@@ -5730,3 +5730,20 @@ body.menu-open .site-menu-side { opacity: 1; }
 #teamTotals tfoot td:first-child {
     font-size: 1.05rem;
 }
+
+/* coordinator list: the gloves as small pictures instead of design numbers */
+.team-pic-head {
+    display: block;
+    width: auto;
+    height: 64px;
+}
+
+.team-pic-row {
+    display: block;
+    width: auto;
+    height: 40px;
+}
+
+#teamEntries td {
+    vertical-align: middle;
+}
