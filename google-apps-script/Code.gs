@@ -1,14 +1,14 @@
 /**
- * Gloves Galore, website forms → your Gmail  (free, runs inside your own Google account)
+ * Gloves Galore, website forms -> your Gmail  (free, runs inside your own Google account)
  *
  * What it does for every form on the website:
- *   • emails you the message (with the client's tech pack attached), Reply goes to the client
- *   • adds a row to the "Gloves Galore, website leads" Google Sheet (created on first message)
+ *   - emails you the message (with the client's tech pack attached), Reply goes to the client
+ *   - adds a row to the "Gloves Galore, website leads" Google Sheet (created on first message)
  *
- * Setup (one time): script.google.com → New project → paste this file →
- *   Deploy → New deployment → type "Web app" → Execute as: Me, Who has access: Anyone →
- *   Deploy → allow the permissions → copy the Web app URL into forms.js on the website.
- * After editing this file: Deploy → Manage deployments → edit (pencil) → Version: New version.
+ * Setup (one time): script.google.com -> New project -> paste this file ->
+ *   Deploy -> New deployment -> type "Web app" -> Execute as: Me, Who has access: Anyone ->
+ *   Deploy -> allow the permissions -> copy the Web app URL into forms.js on the website.
+ * After editing this file: Deploy -> Manage deployments -> edit (pencil) -> Version: New version.
  */
 
 // The business inbox keeps the record; the Google account this script runs in also gets a copy (phone alert).
@@ -119,13 +119,15 @@ function teamSheet_(team, create) {
     const first = ss.getSheets()[0];
     if (first.getName() !== team && first.getLastRow() === 0) ss.deleteSheet(first);  // drop the empty "Sheet1"
   }
-  if (sheet.getRange('A1').getBackground() !== TEAM_HEAD_BG) styleTeamSheet_(sheet);
+  if (!sheet.getDeveloperMetadata().some((m) => m.getKey() === 'ggStyle' && m.getValue() === TEAM_STYLE)) styleTeamSheet_(sheet);
   return sheet;
 }
 
 // Brand look for a team tab: black header with lime text, Montserrat, readable widths,
 // light banding, dates in a normal format, removed entries greyed and struck through.
 const TEAM_HEAD_BG = '#0d0d0d';
+const TEAM_DATE_FMT = 'd mmm yyyy, h:mm am/pm';
+const TEAM_STYLE = 'v2';  // raise this after changing styleTeamSheet_, and every tab restyles on its next use
 function styleTeamSheet_(sheet) {
   const cols = TEAM_COLS.length;
   if (sheet.getMaxColumns() > cols) sheet.deleteColumns(cols + 1, sheet.getMaxColumns() - cols);
@@ -135,10 +137,10 @@ function styleTeamSheet_(sheet) {
     .setFontWeight('bold').setHorizontalAlignment('left');
   sheet.setRowHeight(1, 36);
   sheet.setFrozenRows(1);
-  [170, 80, 200, 90, 110, 150, 240, 110, 170].forEach((w, i) => sheet.setColumnWidth(i + 1, w));
+  [170, 80, 200, 70, 110, 150, 240, 110, 170].forEach((w, i) => sheet.setColumnWidth(i + 1, w));
   if (rows > 1) {
-    sheet.getRange(2, 1, rows - 1, 1).setNumberFormat('d mmm yyyy, h:mm am/pm');
-    sheet.getRange(2, 9, rows - 1, 1).setNumberFormat('d mmm yyyy, h:mm am/pm');
+    sheet.getRange(2, 1, rows - 1, 1).setNumberFormat(TEAM_DATE_FMT).setHorizontalAlignment('left');
+    sheet.getRange(2, 9, rows - 1, 1).setNumberFormat(TEAM_DATE_FMT).setHorizontalAlignment('left');
     sheet.getRange(2, 2, rows - 1, 1).setFontColor('#9e9e9e');
     sheet.getRange(2, 3, rows - 1, 1).setFontWeight('bold');
   }
@@ -149,6 +151,8 @@ function styleTeamSheet_(sheet) {
     .whenFormulaSatisfied('=$I2<>""').setFontColor('#b0b0b0').setStrikethrough(true)
     .setRanges([sheet.getRange(2, 1, Math.max(rows - 1, 1), cols)]).build();
   sheet.setConditionalFormatRules([removed]);
+  sheet.getDeveloperMetadata().filter((m) => m.getKey() === 'ggStyle').forEach((m) => m.remove());
+  sheet.addDeveloperMetadata('ggStyle', TEAM_STYLE);
 }
 
 function teamPost_(data) {
@@ -175,6 +179,7 @@ function teamPost_(data) {
     if (!name || !size) return json_({success: false, message: 'missing name or size'});
     sheet.appendRow([new Date(), Utilities.getUuid().slice(0, 8), name, clean(data.role, 20), design, size,
       clean(data.note, 200), isCoordinator ? 'Coordinator' : 'Rider', ''].map(cellSafe_));
+    sheet.getRange(sheet.getLastRow(), 1).setNumberFormat(TEAM_DATE_FMT);  // appendRow brings its own date format
     return json_({success: true});
   } finally {
     lock.releaseLock();
