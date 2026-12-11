@@ -11,7 +11,10 @@
  * After editing this file: Deploy → Manage deployments → edit (pencil) → Version: New version.
  */
 
-const NOTIFY_EMAIL = 'connect@glovesgalore.net,[removed]';  // both: the business inbox keeps the record, Gmail gets the phone alert
+// The business inbox keeps the record; the Google account this script runs in also gets a copy (phone alert).
+// That account's address is read at run time, so it never sits in this public file.
+const NOTIFY_EMAIL = 'connect@glovesgalore.net';
+const RATE_LIMITS = {lead: 20, team: 150};   // most posts accepted per 10 minutes, so a bot can't flood the inbox or the sheet
 const SHEET_NAME = 'Gloves Galore, website leads';
 const MAX_FILE_BYTES = 20 * 1024 * 1024;     // Gmail limit is 25 MB per email
 const MIN_FILL_MS = 2500;                     // real people take longer than this to fill a form
@@ -26,7 +29,9 @@ function doPost(e) {
     // spam traps: hidden checkbox ticked, or form "filled" faster than a human can type
     if (data.botcheck || Number(data._elapsed || 0) < MIN_FILL_MS) return json_({success: true});
 
-    if (data.form === 'team-riders') return teamPost_(data);
+    const team = data.form === 'team-riders';
+    if (overLimit_(team ? 'team' : 'lead')) return json_({success: false, message: 'busy'});
+    if (team) return teamPost_(data);
 
     const file = data.file;
     const subject = String(data.subject || 'New website message').slice(0, 200);
@@ -56,7 +61,7 @@ function doPost(e) {
       `<p style="margin-top:20px;color:#999;font-size:12px">Sent from the Gloves Galore website. Press Reply to answer the client.</p></div>`;
 
     const mail = {
-      to: NOTIFY_EMAIL || Session.getEffectiveUser().getEmail(),
+      to: [NOTIFY_EMAIL, Session.getEffectiveUser().getEmail()].filter(Boolean).join(','),
       subject: subject,
       htmlBody: html,
       name: 'Gloves Galore website',
@@ -95,7 +100,9 @@ function listKey_(team) {
   return sig.map((b) => ((b + 256) % 256).toString(16).padStart(2, '0')).join('').slice(0, 16);
 }
 
-function teamSheet_(team) {
+// create = false: only a tab that already exists (riders). A new team's tab is made the first
+// time its coordinator link is opened, so random posts can't fill the spreadsheet with tabs.
+function teamSheet_(team, create) {
   const props = PropertiesService.getScriptProperties();
   let ss;
   const id = props.getProperty('TEAM_SHEET_ID');
@@ -106,13 +113,42 @@ function teamSheet_(team) {
   }
   let sheet = ss.getSheetByName(team);
   if (!sheet) {
+    if (!create) return null;
     sheet = ss.insertSheet(team);
     sheet.appendRow(TEAM_COLS);
-    sheet.setFrozenRows(1);
     const first = ss.getSheets()[0];
     if (first.getName() !== team && first.getLastRow() === 0) ss.deleteSheet(first);  // drop the empty "Sheet1"
   }
+  if (sheet.getRange('A1').getBackground() !== TEAM_HEAD_BG) styleTeamSheet_(sheet);
   return sheet;
+}
+
+// Brand look for a team tab: black header with lime text, Montserrat, readable widths,
+// light banding, dates in a normal format, removed entries greyed and struck through.
+const TEAM_HEAD_BG = '#0d0d0d';
+function styleTeamSheet_(sheet) {
+  const cols = TEAM_COLS.length;
+  if (sheet.getMaxColumns() > cols) sheet.deleteColumns(cols + 1, sheet.getMaxColumns() - cols);
+  const rows = sheet.getMaxRows();
+  sheet.getRange(1, 1, rows, cols).setFontFamily('Montserrat').setFontSize(10).setVerticalAlignment('middle');
+  sheet.getRange(1, 1, 1, cols).setValues([TEAM_COLS]).setBackground(TEAM_HEAD_BG).setFontColor('#c8ff00')
+    .setFontWeight('bold').setHorizontalAlignment('left');
+  sheet.setRowHeight(1, 36);
+  sheet.setFrozenRows(1);
+  [170, 80, 200, 90, 110, 150, 240, 110, 170].forEach((w, i) => sheet.setColumnWidth(i + 1, w));
+  if (rows > 1) {
+    sheet.getRange(2, 1, rows - 1, 1).setNumberFormat('d mmm yyyy, h:mm am/pm');
+    sheet.getRange(2, 9, rows - 1, 1).setNumberFormat('d mmm yyyy, h:mm am/pm');
+    sheet.getRange(2, 2, rows - 1, 1).setFontColor('#9e9e9e');
+    sheet.getRange(2, 3, rows - 1, 1).setFontWeight('bold');
+  }
+  sheet.getBandings().forEach((b) => b.remove());
+  sheet.getRange(1, 1, rows, cols).applyRowBanding(SpreadsheetApp.BandingTheme.GREY, true, false)
+    .setHeaderRowColor(TEAM_HEAD_BG).setFirstRowColor('#ffffff').setSecondRowColor('#f4f6ef');
+  const removed = SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied('=$I2<>""').setFontColor('#b0b0b0').setStrikethrough(true)
+    .setRanges([sheet.getRange(2, 1, Math.max(rows - 1, 1), cols)]).build();
+  sheet.setConditionalFormatRules([removed]);
 }
 
 function teamPost_(data) {
@@ -122,21 +158,23 @@ function teamPost_(data) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    const sheet = teamSheet_(team);
+    const isCoordinator = !!data.key && data.key === listKey_(team);
     if (data.action === 'remove') {
-      if (!data.key || data.key !== listKey_(team)) return json_({success: false, message: 'key'});
+      if (!isCoordinator) return json_({success: false, message: 'key'});
+      const sheet = teamSheet_(team, true);
       const ids = sheet.getRange(1, 2, sheet.getLastRow(), 1).getValues();
       const row = ids.findIndex((r) => r[0] === data.id);
       if (row > 0) sheet.getRange(row + 1, 9).setValue(new Date());
       return json_({success: true});
     }
+    const sheet = teamSheet_(team, isCoordinator);
+    if (!sheet) return json_({success: false, message: 'unknown team'});
     const name = clean(data.name, 60);
     const design = clean(data.design, 40);
     const size = clean(data.size, 30);
     if (!name || !size) return json_({success: false, message: 'missing name or size'});
-    const byCoordinator = !!data.key && data.key === listKey_(team);
     sheet.appendRow([new Date(), Utilities.getUuid().slice(0, 8), name, clean(data.role, 20), design, size,
-      clean(data.note, 200), byCoordinator ? 'Coordinator' : 'Rider', '']);
+      clean(data.note, 200), isCoordinator ? 'Coordinator' : 'Rider', ''].map(cellSafe_));
     return json_({success: true});
   } finally {
     lock.releaseLock();
@@ -148,7 +186,7 @@ function teamList_(teamIn, key) {
   const expected = listKey_(team);
   if (!expected) return {ok: false, error: 'not-set-up'};
   if (key !== expected) return {ok: false, error: 'key'};
-  const sheet = teamSheet_(team);
+  const sheet = teamSheet_(team, true);
   const values = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, TEAM_COLS.length).getValues() : [];
   const entries = values
     .filter((r) => r[1] && !r[8])
@@ -180,7 +218,21 @@ function logLead_(subject, data, fileLine) {
     new Date(), subject, data.name || '', data.email || '', data.phone || '', data.company || '',
     (data.inquiry_type || '').replace(/_/g, ' '), data.quantity || '', data.topic || data.subject_line || '',
     data.message || '', fileLine,
-  ]);
+  ].map(cellSafe_));
+}
+
+// Text from the website must stay text: a value starting with = + - or @ would run as a formula in Sheets.
+function cellSafe_(v) {
+  return typeof v === 'string' && /^[=+\-@\t\r]/.test(v) ? "'" + v : v;
+}
+
+// Counts posts per 10-minute window (script cache); true once the window's limit is reached.
+function overLimit_(bucket) {
+  const cache = CacheService.getScriptCache();
+  const key = 'rl_' + bucket + '_' + Math.floor(Date.now() / 600000);
+  const n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 660);
+  return n > RATE_LIMITS[bucket];
 }
 
 function esc_(s) {

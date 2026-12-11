@@ -543,7 +543,12 @@
         });
 
         $("teamCsv").addEventListener("click", () => {
-            const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+            // quoted, and a leading = + - @ made harmless so Excel never runs a name as a formula
+            const q = (v) => {
+                let t = String(v == null ? "" : v);
+                if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+                return `"${t.replace(/"/g, '""')}"`;
+            };
             const live = rows.filter((r) => !r.replaced);
             const lines = [["Name", "Role", "Design", "Size", "Note", "Added"]].concat(
                 live.map((r) => [r.name, r.role, r.design, r.size, r.note, new Date(r.date).toLocaleString()]));
