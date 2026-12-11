@@ -4800,9 +4800,10 @@ body.menu-open .site-menu-side { opacity: 1; }
 
 .order-lockup-line {
     align-self: stretch;
-    width: 1px;
+    flex: none;
+    width: 2px;
     min-height: 70px;
-    background: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.5);
 }
 
 /* no team logo: drop the divider too */
@@ -5736,6 +5737,7 @@ body.menu-open .site-menu-side { opacity: 1; }
     display: block;
     width: auto;
     height: 64px;
+    margin: 0 auto;
 }
 
 .team-pic-row {
@@ -5746,4 +5748,11 @@ body.menu-open .site-menu-side { opacity: 1; }
 
 #teamEntries td {
     vertical-align: middle;
+}
+
+/* a line between the glove columns so each glove's numbers stay apart */
+#teamTotals th + th,
+#teamTotals td + td {
+    border-left: 2px solid rgba(255, 255, 255, 0.18);
+    text-align: center;
 }
