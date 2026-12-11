@@ -15,6 +15,9 @@ const NOTIFY_EMAIL = 'connect@glovesgalore.net,[removed]';  // both: the busines
 const SHEET_NAME = 'Gloves Galore, website leads';
 const MAX_FILE_BYTES = 20 * 1024 * 1024;     // Gmail limit is 25 MB per email
 const MIN_FILL_MS = 2500;                     // real people take longer than this to fill a form
+const TEAM_SHEET_NAME = 'Gloves Galore, team sizes';  // one tab per team, filled by the /team/ rider page
+// The coordinator's list link carries a key made from the team name and LIST_SECRET.
+// LIST_SECRET lives in Project Settings > Script properties (never in this file: the site repo is public).
 
 function doPost(e) {
   try {
@@ -22,6 +25,8 @@ function doPost(e) {
 
     // spam traps: hidden checkbox ticked, or form "filled" faster than a human can type
     if (data.botcheck || Number(data._elapsed || 0) < MIN_FILL_MS) return json_({success: true});
+
+    if (data.form === 'team-riders') return teamPost_(data);
 
     const file = data.file;
     const subject = String(data.subject || 'New website message').slice(0, 200);
@@ -67,9 +72,96 @@ function doPost(e) {
   }
 }
 
-// Visiting the web-app URL in a browser shows this, so you can check it is live
-function doGet() {
+// Visiting the web-app URL in a browser shows this, so you can check it is live.
+// ?team=<key>&list=<coordinator key> returns that team's size list for the /team/ page.
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.team && p.list) return json_(teamList_(p.team, p.list));
   return json_({ok: true, service: 'Gloves Galore website forms'});
+}
+
+/* ---------- Team sizes (rider page glovesgalore.net/team/?team=<key>) ---------- */
+
+const TEAM_COLS = ['Date', 'Id', 'Name', 'Role', 'Design', 'Size', 'Note', 'Added by', 'Removed'];
+
+function teamKey_(team) {
+  return String(team || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40);
+}
+
+function listKey_(team) {
+  const secret = PropertiesService.getScriptProperties().getProperty('LIST_SECRET');
+  if (!secret) return '';
+  const sig = Utilities.computeHmacSha256Signature(team, secret);
+  return sig.map((b) => ((b + 256) % 256).toString(16).padStart(2, '0')).join('').slice(0, 16);
+}
+
+function teamSheet_(team) {
+  const props = PropertiesService.getScriptProperties();
+  let ss;
+  const id = props.getProperty('TEAM_SHEET_ID');
+  if (id) ss = SpreadsheetApp.openById(id);
+  if (!ss) {
+    ss = SpreadsheetApp.create(TEAM_SHEET_NAME);
+    props.setProperty('TEAM_SHEET_ID', ss.getId());
+  }
+  let sheet = ss.getSheetByName(team);
+  if (!sheet) {
+    sheet = ss.insertSheet(team);
+    sheet.appendRow(TEAM_COLS);
+    sheet.setFrozenRows(1);
+    const first = ss.getSheets()[0];
+    if (first.getName() !== team && first.getLastRow() === 0) ss.deleteSheet(first);  // drop the empty "Sheet1"
+  }
+  return sheet;
+}
+
+function teamPost_(data) {
+  const team = teamKey_(data.team);
+  if (!team) return json_({success: false, message: 'no team'});
+  const clean = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sheet = teamSheet_(team);
+    if (data.action === 'remove') {
+      if (!data.key || data.key !== listKey_(team)) return json_({success: false, message: 'key'});
+      const ids = sheet.getRange(1, 2, sheet.getLastRow(), 1).getValues();
+      const row = ids.findIndex((r) => r[0] === data.id);
+      if (row > 0) sheet.getRange(row + 1, 9).setValue(new Date());
+      return json_({success: true});
+    }
+    const name = clean(data.name, 60);
+    const design = clean(data.design, 40);
+    const size = clean(data.size, 30);
+    if (!name || !size) return json_({success: false, message: 'missing name or size'});
+    const byCoordinator = !!data.key && data.key === listKey_(team);
+    sheet.appendRow([new Date(), Utilities.getUuid().slice(0, 8), name, clean(data.role, 20), design, size,
+      clean(data.note, 200), byCoordinator ? 'Coordinator' : 'Rider', '']);
+    return json_({success: true});
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function teamList_(teamIn, key) {
+  const team = teamKey_(teamIn);
+  const expected = listKey_(team);
+  if (!expected) return {ok: false, error: 'not-set-up'};
+  if (key !== expected) return {ok: false, error: 'key'};
+  const sheet = teamSheet_(team);
+  const values = sheet.getLastRow() > 1 ? sheet.getRange(2, 1, sheet.getLastRow() - 1, TEAM_COLS.length).getValues() : [];
+  const entries = values
+    .filter((r) => r[1] && !r[8])
+    .map((r) => ({date: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), id: r[1], name: r[2], role: r[3],
+      design: r[4], size: r[5], note: r[6], by: r[7]}));
+  return {ok: true, team: team, entries: entries};
+}
+
+// Run once from the editor (select it, press Run) to see every team's coordinator link key in the log.
+function showListKeys() {
+  const id = PropertiesService.getScriptProperties().getProperty('TEAM_SHEET_ID');
+  const teams = id ? SpreadsheetApp.openById(id).getSheets().map((s) => s.getName()) : [];
+  teams.forEach((t) => console.log(t + ': ' + listKey_(t)));
 }
 
 function logLead_(subject, data, fileLine) {

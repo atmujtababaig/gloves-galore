@@ -9,6 +9,7 @@
    ============================================================ */
 (function () {
     const FORMS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyH0uNgeLJsYe7qZw4k25kkQ1w51F7cBxQP7Re8_tlAK-44Plr89c8yvY1BTySo7dTe/exec";
+    window.GG_FORMS_ENDPOINT = FORMS_ENDPOINT; // the team sizes page (team.html) posts here too
     const MAX_FILE_MB = 20;
     const pageOpenedAt = Date.now();
 

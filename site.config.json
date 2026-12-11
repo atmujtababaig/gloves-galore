@@ -99,6 +99,12 @@
       "path": "/order.html",
       "priority": "0.1",
       "sitemap": false
+    },
+    {
+      "file": "team.html",
+      "path": "/team.html",
+      "priority": "0.1",
+      "sitemap": false
     }
   ],
   "images": {

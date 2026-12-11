@@ -18,10 +18,39 @@
           to offer; with one, it is already picked.
    customer (optional): details we already know, filled into the form
           and still editable: name, email, phone, ship_to.
+   riders (optional): turns on the rider page  glovesgalore.net/team/?team=<key>
+          where each rider adds their own name, design and size, and the
+          coordinator watches the list on  /team/?team=<key>&list=<list key>
+          (list key: run showListKeys in the Apps Script editor, or ask Claude).
+          roles = the choices shown, e.g. ["Rider", "Coach"].
    Image paths start with assets/ (no leading slash) so the build
    picks them up and compresses them.
    ============================================================ */
 window.GG_ORDERS = {
+    "beaumont": {
+        team: "Beaumont MTB",
+        logo: "assets/orders/beaumont/logo.png",
+        // team picked Design 2 + Design 6 with Palm 1 (Dec 2026).
+        // Cuff strap colour not picked yet, so no strap image until they choose.
+        designs: [
+            { name: "Design 2", images: [
+                { src: "assets/orders/beaumont/design-2.jpg", label: "Design 2, back of hand" },
+                { src: "assets/orders/beaumont/palm.jpg", label: "Palm" },
+            ] },
+            { name: "Design 6", images: [
+                { src: "assets/orders/beaumont/design-6.jpg", label: "Design 6, back of hand" },
+                { src: "assets/orders/beaumont/palm.jpg", label: "Palm" },
+            ] },
+        ],
+        sizes: ["Youth XS", "Youth S", "Youth M", "Youth L / Adult XS", "Adult S", "Adult M", "Adult L", "Adult XL"],
+        // quoted 27 Nov 2026: $16 a pair, $14 from 31 pairs
+        tiers: [
+            { min: 1, price: 16 },
+            { min: 31, price: 14 },
+        ],
+        // rider page on; no Rider/Coach choice (his call 2026-12-11: confusing for kids)
+        riders: {},
+    },
     "black-mountain": {
         team: "Black Mountain Composite",
         logo: "assets/orders/black-mountain/logo.png",
