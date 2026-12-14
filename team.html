@@ -151,7 +151,7 @@
                         <input type="hidden" name="design">
 
                         <div class="team-step" id="teamDesignStep" hidden>
-                            <span class="team-step-label">Pick your glove</span>
+                            <span class="team-step-label" id="teamDesignLabel">Pick your glove</span>
                             <div class="team-designs" id="teamDesigns" role="radiogroup" aria-label="Glove"></div>
                         </div>
 
@@ -351,8 +351,11 @@
         form.elements.design.value = designs[0].name;
         if (designs.length > 1) {
             $("teamDesignStep").hidden = false;
+            // pickLabel / pickWide: the choice is something other than the glove (e.g. the strap), shown as wide pictures
+            if (team.pickLabel) $("teamDesignLabel").textContent = team.pickLabel;
+            if (team.pickWide) $("teamDesigns").classList.add("team-designs-wide");
             $("teamDesigns").innerHTML = designs.map((d, i) =>
-                `<button type="button" class="team-design" role="radio" data-d="${i}" aria-checked="${i === 0}" aria-label="Glove ${i + 1}"><img src="/${esc(pickSrc(d))}" alt=""></button>`
+                `<button type="button" class="team-design" role="radio" data-d="${i}" aria-checked="${i === 0}" aria-label="${team.pickLabel ? esc(d.name) : "Glove " + (i + 1)}"><img src="/${esc(pickSrc(d))}" alt=""></button>`
             ).join("");
             $("teamDesigns").addEventListener("click", (e) => {
                 const b = e.target.closest("button[data-d]");
@@ -426,6 +429,7 @@
                 await post(data);
                 form.hidden = true;
                 $("teamDoneImg").src = "/" + pickSrc(designs[active]);
+                $("teamDoneImg").classList.toggle("wide", !!team.pickWide);
                 $("teamDoneText").innerHTML = `<strong>${esc(data.name)}</strong><br>Size ${esc(data.size)}`;
                 $("teamDone").hidden = false;
                 // the form is gone, so bring the confirmation into view instead of leaving the page scrolled down

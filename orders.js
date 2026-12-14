@@ -12,6 +12,9 @@
           is the one design. pick (optional): the picture riders tap to
           choose that design (and the one shown in the list), when the
           first image alone doesn't tell the designs apart, e.g. two straps.
+   pickLabel / pickWide (optional, rider page): when the designs differ only
+          in one part (e.g. the strap), the step title ("Pick your strap")
+          and wide picker pictures instead of the glove-shaped ones.
    extras (optional): fixed charges added to the total, e.g. sample
           shipping still owed.
    payInFull (optional): the whole total is due up front instead of
@@ -63,6 +66,8 @@ window.GG_ORDERS = {
         // team confirmed Design 5 (triangles) + Palm 2 (zigzag) (Nov 2026).
         // Same glove, two straps: black with gold/yellow lettering (their pick, 17 Nov)
         // or black with blue lettering (as on the samples). Each rider picks one.
+        pickLabel: "Pick your strap",
+        pickWide: true,
         designs: [
             { name: "Gold/yellow strap", pick: "assets/orders/ybor-tomcats/pick-gold.jpg", images: [
                 { src: "assets/orders/ybor-tomcats/design.jpg", label: "Back of hand" },

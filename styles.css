@@ -5615,6 +5615,14 @@ body.menu-open .site-menu-side { opacity: 1; }
     object-fit: contain;
 }
 
+.team-designs-wide .team-design {
+    width: min(13rem, calc(50% - 0.375rem));
+}
+
+.team-designs-wide .team-design img {
+    aspect-ratio: auto;
+}
+
 .team-design:hover {
     border-color: rgba(255, 255, 255, 0.55);
 }
@@ -5639,6 +5647,10 @@ body.menu-open .site-menu-side { opacity: 1; }
 .team-done-pair img {
     width: 5.5rem;
     height: auto;
+}
+
+.team-done-pair img.wide {
+    width: 9rem;
 }
 
 .team-done-pair p {
