@@ -491,7 +491,10 @@
             // gloves shown as small pictures, not by our design numbers
             const pic = (name, cls) => {
                 const d = designs.find((x) => x.name === name);
-                return d ? `<img class="${cls}" src="/${esc(pickSrc(d))}" alt="${esc(name)}" title="${esc(name)}">` : esc(name);
+                if (!d) return esc(name);
+                const img = `<img class="${cls}" src="/${esc(pickSrc(d))}" alt="${esc(name)}" title="${esc(name)}">`;
+                // when the choice is one part of the glove (pickLabel, e.g. the strap), the picture alone is a part, so the name goes with it
+                return team.pickLabel ? img + `<span class="team-pic-name">${esc(name)}</span>` : img;
             };
             const sizes = team.sizes;
             const cell = (d, s) => count((x) => x.design === d && x.size === s);

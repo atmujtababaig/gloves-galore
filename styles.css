@@ -5758,6 +5758,18 @@ body.menu-open .site-menu-side { opacity: 1; }
     height: 40px;
 }
 
+.team-pic-name {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    white-space: nowrap;
+}
+
+.team-th-pic .team-pic-name {
+    text-align: center;
+}
+
 #teamEntries td {
     vertical-align: middle;
 }
