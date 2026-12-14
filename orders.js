@@ -69,12 +69,12 @@ window.GG_ORDERS = {
         pickLabel: "Pick your strap",
         pickWide: true,
         designs: [
-            { name: "Gold/yellow strap", pick: "assets/orders/ybor-tomcats/pick-gold.jpg", images: [
+            { name: "Gold/yellow strap", pick: "assets/orders/ybor-tomcats/strap-pick-gold.jpg", images: [
                 { src: "assets/orders/ybor-tomcats/design.jpg", label: "Back of hand" },
                 { src: "assets/orders/ybor-tomcats/palm.jpg", label: "Palm" },
                 { src: "assets/orders/ybor-tomcats/strap-gold.jpg", label: "Cuff strap, gold/yellow lettering", wide: true },
             ] },
-            { name: "Blue strap", pick: "assets/orders/ybor-tomcats/pick-blue.jpg", images: [
+            { name: "Blue strap", pick: "assets/orders/ybor-tomcats/strap-pick-blue.jpg", images: [
                 { src: "assets/orders/ybor-tomcats/design.jpg", label: "Back of hand" },
                 { src: "assets/orders/ybor-tomcats/palm.jpg", label: "Palm" },
                 { src: "assets/orders/ybor-tomcats/strap-blue.jpg", label: "Cuff strap, blue lettering", wide: true },
