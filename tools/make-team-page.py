@@ -188,6 +188,8 @@ SCRIPT = r"""
 
         const form = $("teamForm");
         const designs = team.designs || [{ name: "", images: team.images }];
+        // picture of a design in the picker, the done screen and the list: "pick" if set, else its first image
+        const pickSrc = (d) => d.pick || d.images[0].src;
         let active = 0;
 
         // gallery: big image + thumbnails of the chosen design
@@ -217,7 +219,7 @@ SCRIPT = r"""
         if (designs.length > 1) {
             $("teamDesignStep").hidden = false;
             $("teamDesigns").innerHTML = designs.map((d, i) =>
-                `<button type="button" class="team-design" role="radio" data-d="${i}" aria-checked="${i === 0}" aria-label="Glove ${i + 1}"><img src="/${esc(d.images[0].src)}" alt=""></button>`
+                `<button type="button" class="team-design" role="radio" data-d="${i}" aria-checked="${i === 0}" aria-label="Glove ${i + 1}"><img src="/${esc(pickSrc(d))}" alt=""></button>`
             ).join("");
             $("teamDesigns").addEventListener("click", (e) => {
                 const b = e.target.closest("button[data-d]");
@@ -290,7 +292,7 @@ SCRIPT = r"""
             try {
                 await post(data);
                 form.hidden = true;
-                $("teamDoneImg").src = "/" + designs[active].images[0].src;
+                $("teamDoneImg").src = "/" + pickSrc(designs[active]);
                 $("teamDoneText").innerHTML = `<strong>${esc(data.name)}</strong><br>Size ${esc(data.size)}`;
                 $("teamDone").hidden = false;
                 // the form is gone, so bring the confirmation into view instead of leaving the page scrolled down
@@ -352,7 +354,7 @@ SCRIPT = r"""
             // gloves shown as small pictures, not by our design numbers
             const pic = (name, cls) => {
                 const d = designs.find((x) => x.name === name);
-                return d ? `<img class="${cls}" src="/${esc(d.images[0].src)}" alt="${esc(name)}" title="${esc(name)}">` : esc(name);
+                return d ? `<img class="${cls}" src="/${esc(pickSrc(d))}" alt="${esc(name)}" title="${esc(name)}">` : esc(name);
             };
             const sizes = team.sizes;
             const cell = (d, s) => count((x) => x.design === d && x.size === s);

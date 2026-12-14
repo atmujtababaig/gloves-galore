@@ -9,7 +9,9 @@
           "min" the order reaches wins.
    designs (optional): several designs in one order, each with its own
           images; the team picks sizes per design. Without it, "images"
-          is the one design.
+          is the one design. pick (optional): the picture riders tap to
+          choose that design (and the one shown in the list), when the
+          first image alone doesn't tell the designs apart, e.g. two straps.
    extras (optional): fixed charges added to the total, e.g. sample
           shipping still owed.
    payInFull (optional): the whole total is due up front instead of
@@ -59,11 +61,19 @@ window.GG_ORDERS = {
         team: "Ybor Tomcats",
         logo: "assets/orders/ybor-tomcats/logo.png",
         // team confirmed Design 5 (triangles) + Palm 2 (zigzag) (Nov 2026).
-        // Strap: black with gold/yellow lettering and jet (their pick, 17 Nov).
-        images: [
-            { src: "assets/orders/ybor-tomcats/design.jpg", label: "Back of hand" },
-            { src: "assets/orders/ybor-tomcats/palm.jpg", label: "Palm" },
-            { src: "assets/orders/ybor-tomcats/strap.jpg", label: "Cuff strap, left and right", wide: true },
+        // Same glove, two straps: black with gold/yellow lettering (their pick, 17 Nov)
+        // or black with blue lettering (as on the samples). Each rider picks one.
+        designs: [
+            { name: "Gold/yellow strap", pick: "assets/orders/ybor-tomcats/pick-gold.jpg", images: [
+                { src: "assets/orders/ybor-tomcats/design.jpg", label: "Back of hand" },
+                { src: "assets/orders/ybor-tomcats/palm.jpg", label: "Palm" },
+                { src: "assets/orders/ybor-tomcats/strap-gold.jpg", label: "Cuff strap, gold/yellow lettering", wide: true },
+            ] },
+            { name: "Blue strap", pick: "assets/orders/ybor-tomcats/pick-blue.jpg", images: [
+                { src: "assets/orders/ybor-tomcats/design.jpg", label: "Back of hand" },
+                { src: "assets/orders/ybor-tomcats/palm.jpg", label: "Palm" },
+                { src: "assets/orders/ybor-tomcats/strap-blue.jpg", label: "Cuff strap, blue lettering", wide: true },
+            ] },
         ],
         sizes: ["Youth XS", "Youth S", "Youth M", "Youth L / Adult XS", "Adult S", "Adult M", "Adult L", "Adult XL"],
         // shipping is charged on top, not included
