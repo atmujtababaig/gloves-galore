@@ -55,6 +55,26 @@ window.GG_ORDERS = {
         // rider page on, without a Rider/Coach choice
         riders: {},
     },
+    "ybor-tomcats": {
+        team: "Ybor Tomcats",
+        logo: "assets/orders/ybor-tomcats/logo.png",
+        // team confirmed Design 5 (triangles) + Palm 2 (zigzag) (Nov 2026).
+        // Strap: black with gold/yellow lettering and jet (their pick, 17 Nov).
+        images: [
+            { src: "assets/orders/ybor-tomcats/design.jpg", label: "Back of hand" },
+            { src: "assets/orders/ybor-tomcats/palm.jpg", label: "Palm" },
+            { src: "assets/orders/ybor-tomcats/strap.jpg", label: "Cuff strap, left and right", wide: true },
+        ],
+        sizes: ["Youth XS", "Youth S", "Youth M", "Youth L / Adult XS", "Adult S", "Adult M", "Adult L", "Adult XL"],
+        // shipping is charged on top, not included
+        tiers: [
+            { min: 1, price: 18 },
+            { min: 21, price: 16 },
+            { min: 31, price: 14 },
+        ],
+        // rider page on, without a Rider/Coach choice
+        riders: {},
+    },
     "black-mountain": {
         team: "Black Mountain Composite",
         logo: "assets/orders/black-mountain/logo.png",
